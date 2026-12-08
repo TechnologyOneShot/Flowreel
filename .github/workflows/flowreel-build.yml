@@ -65,7 +65,7 @@ jobs:
           mkdir -p logs
           ./gradlew :app:assembleDebug --stacktrace --console=plain 2>&1 | tee logs/assemble-debug.log
       - name: Keep the debug APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
@@ -81,7 +81,7 @@ jobs:
         run: python3 scripts/summarize_junit.py . > logs/junit-summary.md 2>&1 || true
       - name: Keep the logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: build-logs
           if-no-files-found: ignore
