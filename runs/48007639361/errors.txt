@@ -1,0 +1,6 @@
+23:* What went wrong:
+33:* Exception is:
+34:org.gradle.api.plugins.InvalidPluginException: An exception occurred applying plugin request [id: 'com.google.dagger.hilt.android', version: '2.60']
+212:Caused by: org.gradle.api.internal.plugins.PluginApplicationException: Failed to apply plugin 'com.google.dagger.hilt.android'.
+218:Caused by: java.lang.IllegalStateException: The Hilt Android Gradle plugin is only compatible with Android Gradle plugin (AGP) version 9.0.0 or higher (found Android Gradle Plugin version 8.13.2).
+270:BUILD FAILED in 59s
