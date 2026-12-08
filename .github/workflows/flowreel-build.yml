@@ -1,0 +1,146 @@
+name: Flowreel build
+# One file is all that is needed. When it is added (and whenever a ZIP is uploaded to the repository root) it
+#   1. unpacks the ZIP into the repository, byte for byte (the project ZIP, or a small "fix" ZIP that only holds changed files),
+#   2. builds the debug APK and runs the unit tests,
+#   3. writes what happened (results and the error lines) onto the branch `ci-results`, so it can be read without the Actions page.
+# The APK is under Actions -> the run -> Artifacts -> debug-apk.
+on:
+  push:
+    branches: [main]
+    paths: ["*.zip", ".github/workflows/flowreel-build.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.imp.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the uploaded ZIP into the repository
+        id: imp
+        run: |
+          set -euo pipefail
+          zip_file=$(find . -maxdepth 1 -name '*.zip' -print -quit)
+          if [ -n "$zip_file" ]; then
+            echo "Importing $zip_file"
+            rm -rf /tmp/unz && mkdir /tmp/unz && unzip -q "$zip_file" -d /tmp/unz
+            root=/tmp/unz
+            if [ -d /tmp/unz/flowreel ]; then root=/tmp/unz/flowreel; fi
+            git config user.name "flowreel-bot"
+            git config user.email "flowreel-bot@users.noreply.github.com"
+            git rm -q "$zip_file"
+            rsync -a --exclude '/.github/workflows/' "$root"/ ./
+            git add -A
+            git commit -q -m "Import $(basename "$zip_file")"
+            git push origin HEAD:main
+          else
+            echo "No ZIP in the repository root: building what is already there."
+          fi
+          test -f gradlew || { echo "::error::there is no gradlew in the repository root: upload the project ZIP first"; exit 1; }
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  build:
+    needs: import
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.import.outputs.sha }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Android platform 36
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" || echo "sdkmanager could not install it; Gradle will try by itself"
+      - name: Make the Gradle wrapper executable
+        run: chmod +x gradlew
+      - name: Assemble the debug APK
+        shell: bash
+        run: |
+          mkdir -p logs
+          ./gradlew :app:assembleDebug --stacktrace --console=plain 2>&1 | tee logs/assemble-debug.log
+      - name: Keep the debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: warn
+      - name: Unit tests
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p logs
+          ./gradlew testDebugUnitTest :core:model:test --continue --stacktrace --console=plain 2>&1 | tee logs/unit-tests.log
+      - name: Summarise the test results
+        if: always()
+        run: python3 scripts/summarize_junit.py . > logs/junit-summary.md 2>&1 || true
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          if-no-files-found: ignore
+          path: |
+            logs/
+            **/build/reports/tests/
+            **/build/test-results/
+  report:
+    needs: [import, build]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the build logs
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: build-logs
+          path: /tmp/build-logs
+      - name: Write the report
+        env:
+          IMPORT_RESULT: ${{ needs.import.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/out
+          {
+            echo "# Flowreel build, run $RUN_ID"
+            echo "- unpack job: **$IMPORT_RESULT**"
+            echo "- build job: **$BUILD_RESULT**"
+            echo "- page: $RUN_URL"
+            echo
+            echo "## Unit-test summary"
+            cat /tmp/build-logs/logs/junit-summary.md 2>/dev/null || echo "(no test report)"
+          } > /tmp/out/summary.md
+          cat /tmp/build-logs/logs/*.log 2>/dev/null | grep -nE "(^|[[:space:]])e: |error:|FAILED|What went wrong|Execution failed|BUILD FAILED|Exception|AssertionError|Permission denied|No such file" | head -n 400 > /tmp/out/errors.txt || true
+          for f in assemble-debug unit-tests; do
+            if [ -f "/tmp/build-logs/logs/$f.log" ]; then tail -n 150 "/tmp/build-logs/logs/$f.log" > "/tmp/out/$f-tail.txt"; fi
+          done
+      - name: Publish to the ci-results branch
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "flowreel-bot"
+          git config user.email "flowreel-bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin ci-results > /dev/null 2>&1; then
+            git fetch -q origin ci-results
+            git checkout -q -B ci-results origin/ci-results
+          else
+            git checkout -q --orphan ci-results
+            git rm -rf -q . || true
+          fi
+          dir="runs/$RUN_ID"
+          mkdir -p "$dir"
+          cp /tmp/out/* "$dir/"
+          cp /tmp/out/summary.md LATEST.md
+          git add -A
+          git commit -q -m "Build report for run $RUN_ID"
+          git push -q origin HEAD:ci-results
