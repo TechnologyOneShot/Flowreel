@@ -1,0 +1,2 @@
+ok    self-test: deleting DownloadItem.progressFraction() is reported as a new undefined name
+RESULT: PASS - the script's own self-test

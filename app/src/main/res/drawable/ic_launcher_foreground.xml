@@ -1,0 +1,14 @@
+<!-- Original Flowreel mark (Section 24/56): a rounded play triangle with a
+     teal accent dot. Kept inside the 66dp adaptive-icon safe zone (21..87). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44,34 L78,54 L44,74 Z" />
+    <path
+        android:fillColor="#17B8A6"
+        android:pathData="M31,76 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+</vector>

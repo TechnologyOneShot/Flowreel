@@ -1,0 +1,14 @@
+found    [EXACT] Media3 PlayerView controller-visibility listener   (used by core/ui PlayerSurface.kt)
+found    [EXACT] OkHttp MockResponse.Builder (code, body, addHeader, headersDelay)   (used by HttpDemoProbeTest.kt)
+found    [EXACT] OkHttp MockWebServer (start, close, takeRequest, url)   (used by HttpDemoProbeTest.kt)
+found    [EXACT] OkHttp client timeouts   (used by HttpDemoProbe.kt)
+found    [EXACT] OkHttp Response.code and header()   (used by HttpDemoProbe.kt)
+found    [MAIN ] AndroidX WindowInsetsControllerCompat (hide, show, systemBarsBehavior)   (used by FullscreenSystemBars.kt)
+found    [MAIN ] AndroidX WindowCompat.getInsetsController   (used by FullscreenSystemBars.kt)
+found    [MAIN ] AndroidX activity-compose BackHandler   (used by WatchScreen.kt)
+found    [MAIN ] AndroidX lifecycle-runtime-compose LifecycleResumeEffect + onPauseOrDispose   (used by WatchScreen.kt)
+UNREAD   [MAIN ] AndroidX Room MigrationTestHelper  - no candidate source file could be read (androidx/androidx @ main)
+           note: Room 2.x source is no longer on androidx-main (only Room 3, a different library, is) and no 2.8.0 tag or release branch could be found, so this cannot be checked against the pinned version.
+UNREAD   [MAIN ] AndroidX Room Migration.startVersion / endVersion  - no candidate source file could be read (androidx/androidx @ main)
+           note: Room 2.x source is no longer on androidx-main (only Room 3, a different library, is) and no 2.8.0 tag or release branch could be found, so this cannot be checked against the pinned version.
+RESULT: PARTIAL - 5 found at the pinned version, 4 found only on the library's main branch, 2 not readable

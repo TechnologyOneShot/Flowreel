@@ -1,0 +1,8 @@
+# Copy this file to `local.properties` (which is gitignored) and fill in your
+# own SDK path. Android Studio usually writes sdk.dir for you automatically.
+sdk.dir=/Users/you/Library/Android/sdk
+
+# No API keys belong in this file. Public, non-secret client identifiers can
+# live in build.gradle.kts buildConfigField entries per build type/flavor;
+# anything actually secret (server-side signing keys, third-party API
+# secrets) never ships in the APK at all — see SECURITY.md.

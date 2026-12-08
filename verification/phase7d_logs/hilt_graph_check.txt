@@ -1,0 +1,3 @@
+bindings found: 77; dependencies checked: 146
+missing: 0; duplicated: 0
+RESULT: PASS - no missing or duplicate binding of the kinds modelled (a text-based approximation of Dagger)

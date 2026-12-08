@@ -1,0 +1,17 @@
+# environment probe, 2026-11-05T00:45:27Z
+cpus: 1  ram_mb: 3990  /dev/kvm: ls: cannot access '/dev/kvm': No such file or directory
+java       /usr/bin/java
+javac      MISSING
+gradle     MISSING
+kotlinc    MISSING
+adb        MISSING
+emulator   MISSING
+sdkmanager MISSING
+aapt2      MISSING
+ANDROID_HOME/ANDROID_SDK_ROOT: unset/unset
+HTTP 000  Maven Central
+HTTP 000  Google Maven
+HTTP 000  Gradle plugin portal
+HTTP 000  Gradle distributions
+HTTP 000  Android SDK repository
+HTTP 200  GitHub (allowed)

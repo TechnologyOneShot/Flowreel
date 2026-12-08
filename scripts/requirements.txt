@@ -1,0 +1,11 @@
+# Python packages for the verification scripts that need any (the rest use only the standard library).
+# Versions are the ones that were actually installed and run when these scripts were last exercised.
+#
+#   python3 -m venv scripts/.venv
+#   scripts/.venv/bin/pip install -r scripts/requirements.txt          (Windows: scripts\.venv\Scripts\pip)
+#
+# syntax_check.py        -> tree-sitter-language-pack (and its tree-sitter)
+# CI / YAML validation   -> PyYAML
+tree-sitter==0.27.0
+tree-sitter-language-pack==1.28.0
+PyYAML==6.0.4

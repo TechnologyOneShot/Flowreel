@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Gradle dependencies: the version catalog has several `# verify` entries, so
+  # reviewing a bump PR is the intended way to keep them honest.
+  - package-ecosystem: gradle
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

@@ -1,0 +1,80 @@
+[compile attempt 1] sources=68 exit=1 errors=168
+[compile attempt 2] sources=60 exit=0 errors=0
+
+=== generated-from-real-code pieces ===
+  * Color.kt: ColorRoles + Palette (verbatim; the Compose converters are left out)
+  * WatchViewModel.kt: autoplayNextId + needsPlaybackStart (verbatim)
+
+=== COMPILED OK: 49 main/generated files, 11 test classes ===
+
+=== NOT compiled by this script (and why) ===
+  core/data/src/main/java/com/flowreel/core/data/mapper/CommentMappers.kt  ->  4: unresolved reference 'dto'.
+  core/data/src/main/java/com/flowreel/core/data/mapper/CreatorMappers.kt  ->  3: unresolved reference 'database'.
+  core/data/src/main/java/com/flowreel/core/data/mapper/DownloadMappers.kt  ->  3: unresolved reference 'database'.
+  core/data/src/main/java/com/flowreel/core/data/mapper/PlaylistMappers.kt  ->  3: unresolved reference 'database'.
+  core/data/src/main/java/com/flowreel/core/data/mapper/VideoMappers.kt  ->  3: unresolved reference 'database'.
+  core/data/src/main/java/com/flowreel/core/data/util/HistoryVideoResolver.kt  ->  4: unresolved reference 'VideoRepository'.
+  core/data/src/main/java/com/flowreel/core/data/util/VideoCaching.kt  ->  4: unresolved reference 'database'.
+  core/data/src/test/java/com/flowreel/core/data/mapper/VideoMappersTest.kt  ->  6: unresolved reference 'dto'.
+
+=== TEST RESULTS (real JUnit 4.13.2) ===
+PASS  com.flowreel.core.common.analytics.AnalyticsEventTest#a screen view carries the route template and nothing else
+PASS  com.flowreel.core.common.analytics.AnalyticsEventTest#outcome events carry only a success flag
+PASS  com.flowreel.core.common.analytics.AnalyticsEventTest#an unknown destination is reported as unknown rather than dropped or guessed
+PASS  com.flowreel.core.common.analytics.AnalyticsEventTest#the no-op implementations accept anything without effect
+PASS  com.flowreel.core.data.util.CommentValidationTest#surrounding whitespace is trimmed
+PASS  com.flowreel.core.data.util.CommentValidationTest#blank input is rejected
+PASS  com.flowreel.core.data.util.CommentValidationTest#the limit counts what will be sent, not what was typed
+PASS  com.flowreel.core.data.util.CommentValidationTest#the length limit is inclusive
+PASS  com.flowreel.core.data.util.DomainErrorMappingTest#503 maps to Network error
+PASS  com.flowreel.core.data.util.DomainErrorMappingTest#429 maps to Quota error carrying retry-after
+PASS  com.flowreel.core.data.util.DomainErrorMappingTest#401 maps to Auth error requiring sign-in
+PASS  com.flowreel.core.data.util.DomainErrorMappingTest#404 maps to NotFound error
+PASS  com.flowreel.core.data.util.DomainErrorMappingTest#plain IOException maps to Network error
+PASS  com.flowreel.core.data.util.DomainErrorMappingTest#an ApiException is an IOException but is still classified by its status, not as a network failure
+PASS  com.flowreel.core.designsystem.theme.PaletteContrastTest#outlines are distinguishable from the page in both themes (3 to 1, WCAG 1_4_11)
+PASS  com.flowreel.core.designsystem.theme.PaletteContrastTest#every text pairing in the dark theme meets WCAG AA
+PASS  com.flowreel.core.designsystem.theme.PaletteContrastTest#every text pairing in the light theme meets WCAG AA
+PASS  com.flowreel.core.designsystem.theme.PaletteContrastTest#the contrast function reproduces known ratios
+PASS  com.flowreel.core.designsystem.theme.PaletteContrastTest#the light secondary is a darker teal than the brand teal, which cannot carry white text
+PASS  com.flowreel.core.download.FilenameSanitizerTest#sanitizes and defaults a blank extension
+PASS  com.flowreel.core.download.FilenameSanitizerTest#never produces an empty segment
+PASS  com.flowreel.core.download.FilenameSanitizerTest#strips reserved filesystem characters
+PASS  com.flowreel.core.download.FilenameSanitizerTest#is deterministic so resume can find its partial file again
+PASS  com.flowreel.core.download.FilenameSanitizerTest#builds the expected creator dash title pattern
+PASS  com.flowreel.core.download.FilenameSanitizerTest#strips path traversal sequences
+PASS  com.flowreel.core.network.DemoCatalogTest#at least three clips are bundled, so something always plays offline
+PASS  com.flowreel.core.network.DemoCatalogTest#ids are unique and every creator exists
+PASS  com.flowreel.core.network.DemoCatalogTest#every video can be played and has a real category
+PASS  com.flowreel.core.network.DemoCatalogTest#remote samples are served over https only
+PASS  com.flowreel.core.network.DemoCatalogTest#every Home category chip has something under it
+PASS  com.flowreel.core.ui.util.FormattersTest#relative time a few hours ago is in hours
+PASS  com.flowreel.core.ui.util.FormattersTest#duration over an hour includes it without a leading zero
+PASS  com.flowreel.core.ui.util.FormattersTest#compact count under a thousand is shown exactly
+PASS  com.flowreel.core.ui.util.FormattersTest#duration under an hour omits the hour component
+PASS  com.flowreel.core.ui.util.FormattersTest#relative time under a minute reads just now
+PASS  com.flowreel.core.ui.util.FormattersTest#compact count formats millions with one decimal
+PASS  com.flowreel.core.ui.util.SpokenFormatTest#minutes and seconds
+PASS  com.flowreel.core.ui.util.SpokenFormatTest#zero components are skipped
+PASS  com.flowreel.core.ui.util.SpokenFormatTest#singular units
+PASS  com.flowreel.core.ui.util.SpokenFormatTest#zero is spoken, not left empty
+PASS  com.flowreel.core.ui.util.SpokenFormatTest#hours minutes and seconds
+PASS  com.flowreel.core.ui.util.SpokenFormatTest#a negative duration never produces nonsense
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#failed and expired downloads offer retry
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#an active download offers pause and cancel but never resume
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#expiry reads in days, hours, soon, and expired
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#byte formatting uses binary units
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#completed downloads can only be deleted
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#paused downloads offer resume
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#progress is the downloaded fraction and never exceeds 1
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#expiry is null when the download never expires
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#progress is null until the total size is known
+PASS  com.flowreel.feature.watch.AutoplayNextTest#never loops back to the video that just ended
+PASS  com.flowreel.feature.watch.AutoplayNextTest#does nothing when autoplay next is off
+PASS  com.flowreel.feature.watch.AutoplayNextTest#a screen further back in the stack ignores a different video ending
+PASS  com.flowreel.feature.watch.AutoplayNextTest#advances to the first related video when this screen's video ended
+PASS  com.flowreel.feature.watch.AutoplayNextTest#does nothing when there is nothing related
+PASS  com.flowreel.feature.watch.PlaybackStartTest#the video that is already loaded is left alone, so leaving and returning does not restart it
+PASS  com.flowreel.feature.watch.PlaybackStartTest#a video that failed is started again, which is what Retry needs
+PASS  com.flowreel.feature.watch.PlaybackStartTest#a video that is not loaded yet needs starting
+SUMMARY run=59 failed=0 ignored=0

@@ -1,0 +1,195 @@
+[compile attempt 1] sources=87 exit=1 errors=300
+[compile attempt 2] sources=75 exit=0 errors=0
+
+=== generated-from-real-code pieces ===
+  * Color.kt: ColorRoles + Palette (verbatim; the Compose converters are left out)
+  * WatchViewModel.kt: autoplayNextId + needsPlaybackStart (verbatim)
+
+=== COMPILED OK: 56 main/generated files, 18 test classes ===
+
+=== attempted but NOT compiled (the compiler's reason) ===
+  core/data/src/main/java/com/flowreel/core/data/mapper/CommentMappers.kt  ->  4: unresolved reference 'dto'.
+  core/data/src/main/java/com/flowreel/core/data/mapper/CreatorMappers.kt  ->  3: unresolved reference 'database'.
+  core/data/src/main/java/com/flowreel/core/data/mapper/DownloadMappers.kt  ->  3: unresolved reference 'database'.
+  core/data/src/main/java/com/flowreel/core/data/mapper/PlaylistMappers.kt  ->  3: unresolved reference 'database'.
+  core/data/src/main/java/com/flowreel/core/data/mapper/VideoMappers.kt  ->  3: unresolved reference 'database'.
+  core/data/src/main/java/com/flowreel/core/data/repository/AuthRepositoryImpl.kt  ->  5: unresolved reference 'AuthTokenStore'.
+  core/data/src/main/java/com/flowreel/core/data/repository/HistoryRepositoryImpl.kt  ->  4: unresolved reference 'database'.
+  core/data/src/main/java/com/flowreel/core/data/repository/PlaylistRepositoryImpl.kt  ->  8: unresolved reference 'database'.
+  core/data/src/main/java/com/flowreel/core/data/repository/WatchLaterRepositoryImpl.kt  ->  5: unresolved reference 'database'.
+  core/data/src/main/java/com/flowreel/core/data/util/HistoryVideoResolver.kt  ->  4: unresolved reference 'VideoRepository'.
+  core/data/src/main/java/com/flowreel/core/data/util/VideoCaching.kt  ->  4: unresolved reference 'database'.
+  core/data/src/test/java/com/flowreel/core/data/mapper/VideoMappersTest.kt  ->  6: unresolved reference 'dto'.
+
+=== NOT attempted: their imports need libraries this harness does not have ===
+  app: 13 file(s), e.g. FlowreelApplication.kt (imports android.app.Application)
+  core/common: 6 file(s), e.g. ApplicationScopeModule.kt (imports dagger.Module)
+  core/data: 18 file(s), e.g. DataStoreModule.kt (imports android.content.Context)
+  core/database: 27 file(s), e.g. FlowreelDatabase.kt (imports androidx.room.Database)
+  core/designsystem: 5 file(s), e.g. Color.kt (imports androidx.compose.material3.ColorScheme)
+  core/download: 4 file(s), e.g. DownloadFiles.kt (imports android.content.Context)
+  core/network: 24 file(s), e.g. FlowreelApiService.kt (imports retrofit2.http.Body)
+  core/player: 7 file(s), e.g. MediaControllerPlaybackManager.kt (imports android.content.ComponentName)
+  core/ui: 14 file(s), e.g. ActionButton.kt (imports androidx.compose.foundation.clickable)
+  feature/downloads: 2 file(s), e.g. DownloadsScreen.kt (imports androidx.compose.foundation.clickable)
+  feature/home: 2 file(s), e.g. HomeScreen.kt (imports androidx.compose.foundation.layout.Arrangement)
+  feature/library: 9 file(s), e.g. HistoryScreen.kt (imports androidx.compose.foundation.background)
+  feature/profile: 3 file(s), e.g. ProfileScreen.kt (imports androidx.activity.compose.rememberLauncherForActivityResult)
+  feature/search: 2 file(s), e.g. SearchScreen.kt (imports androidx.compose.foundation.clickable)
+  feature/settings: 2 file(s), e.g. SettingsScreen.kt (imports android.content.Context)
+  feature/subscriptions: 4 file(s), e.g. CreatorScreen.kt (imports androidx.compose.foundation.layout.Arrangement)
+  feature/watch: 2 file(s), e.g. WatchScreen.kt (imports androidx.compose.ui.text.style.TextAlign)
+
+=== TEST RESULTS (real JUnit) ===
+PASS  com.flowreel.core.common.BackendConfigTest#demo and real backends are labelled differently and the label never claims a server in demo mode
+PASS  com.flowreel.core.common.BackendConfigTest#host parsing is case-insensitive and tolerates surrounding whitespace
+PASS  com.flowreel.core.common.BackendConfigTest#credentials, queries and fragments in the address are refused
+PASS  com.flowreel.core.common.BackendConfigTest#a good https API base URL has no problems, with or without a path
+PASS  com.flowreel.core.common.BackendConfigTest#cleartext http is refused unless it is a local host in a debug build
+PASS  com.flowreel.core.common.BackendConfigTest#an empty or blank value is reported as empty
+PASS  com.flowreel.core.common.BackendConfigTest#the OIDC issuer does not need a trailing slash
+PASS  com.flowreel.core.common.BackendConfigTest#garbage has no host and is not a placeholder
+PASS  com.flowreel.core.common.BackendConfigTest#local development hosts are not placeholders
+PASS  com.flowreel.core.common.BackendConfigTest#a missing trailing slash is caught before Retrofit crashes on it
+PASS  com.flowreel.core.common.BackendConfigTest#a text that merely mentions example dot com in the path or query is not a placeholder
+PASS  com.flowreel.core.common.BackendConfigTest#the reserved example domains and their subdomains are placeholders
+PASS  com.flowreel.core.common.BackendConfigTest#the reserved TLDs are placeholders
+PASS  com.flowreel.core.common.BackendConfigTest#malformed URLs are reported, not thrown
+PASS  com.flowreel.core.common.BackendConfigTest#a real host whose name merely CONTAINS the text example dot com is not a placeholder
+PASS  com.flowreel.core.common.BackendConfigTest#a client id must be present and free of whitespace
+PASS  com.flowreel.core.common.analytics.AnalyticsEventTest#a screen view carries the route template and nothing else
+PASS  com.flowreel.core.common.analytics.AnalyticsEventTest#outcome events carry only a success flag
+PASS  com.flowreel.core.common.analytics.AnalyticsEventTest#an unknown destination is reported as unknown rather than dropped or guessed
+PASS  com.flowreel.core.common.analytics.AnalyticsEventTest#the no-op implementations accept anything without effect
+PASS  com.flowreel.core.data.util.CommentValidationTest#surrounding whitespace is trimmed
+PASS  com.flowreel.core.data.util.CommentValidationTest#blank input is rejected
+PASS  com.flowreel.core.data.util.CommentValidationTest#the limit counts what will be sent, not what was typed
+PASS  com.flowreel.core.data.util.CommentValidationTest#the length limit is inclusive
+PASS  com.flowreel.core.data.util.DomainErrorMappingTest#503 maps to Network error
+PASS  com.flowreel.core.data.util.DomainErrorMappingTest#429 maps to Quota error carrying retry-after
+PASS  com.flowreel.core.data.util.DomainErrorMappingTest#401 maps to Auth error requiring sign-in
+PASS  com.flowreel.core.data.util.DomainErrorMappingTest#404 maps to NotFound error
+PASS  com.flowreel.core.data.util.DomainErrorMappingTest#plain IOException maps to Network error
+PASS  com.flowreel.core.data.util.DomainErrorMappingTest#an ApiException is an IOException but is still classified by its status, not as a network failure
+PASS  com.flowreel.core.designsystem.theme.PaletteContrastTest#outlines are distinguishable from the page in both themes (3 to 1, WCAG 1_4_11)
+PASS  com.flowreel.core.designsystem.theme.PaletteContrastTest#every text pairing in the dark theme meets WCAG AA
+PASS  com.flowreel.core.designsystem.theme.PaletteContrastTest#every text pairing in the light theme meets WCAG AA
+PASS  com.flowreel.core.designsystem.theme.PaletteContrastTest#the contrast function reproduces known ratios
+PASS  com.flowreel.core.designsystem.theme.PaletteContrastTest#the light secondary is a darker teal than the brand teal, which cannot carry white text
+PASS  com.flowreel.core.download.DownloadSizesTest#the sum saturates instead of overflowing
+PASS  com.flowreel.core.download.DownloadSizesTest#a fresh download of announced length expects exactly that length
+PASS  com.flowreel.core.download.DownloadSizesTest#an unknown length is recorded as not-announced, never as -1 or offset minus 1
+PASS  com.flowreel.core.download.DownloadSizesTest#a resumed download expects the offset plus the remaining length
+PASS  com.flowreel.core.download.DownloadSizesTest#when no total was announced the final total is what actually arrived
+PASS  com.flowreel.core.download.DownloadSizesTest#a complete stream, a user pause, and an unannounced length are not ended early
+PASS  com.flowreel.core.download.DownloadSizesTest#a stream that ends short of the announced total is flagged as ended early
+PASS  com.flowreel.core.download.FilenameSanitizerTest#sanitizes and defaults a blank extension
+PASS  com.flowreel.core.download.FilenameSanitizerTest#never produces an empty segment
+PASS  com.flowreel.core.download.FilenameSanitizerTest#strips reserved filesystem characters
+PASS  com.flowreel.core.download.FilenameSanitizerTest#is deterministic so resume can find its partial file again
+PASS  com.flowreel.core.download.FilenameSanitizerTest#builds the expected creator dash title pattern
+PASS  com.flowreel.core.download.FilenameSanitizerTest#strips path traversal sequences
+PASS  com.flowreel.core.network.DemoCatalogTest#at least three clips are bundled, so something always plays offline
+PASS  com.flowreel.core.network.DemoCatalogTest#ids are unique and every creator exists
+PASS  com.flowreel.core.network.DemoCatalogTest#every video can be played and has a real category
+PASS  com.flowreel.core.network.DemoCatalogTest#remote samples are served over https only
+PASS  com.flowreel.core.network.DemoCatalogTest#every Home category chip has something under it
+PASS  com.flowreel.core.network.DemoProbingTest#waiting for probes is bounded, so a slow host cannot stall the first feed
+PASS  com.flowreel.core.network.DemoProbingTest#404, other client and server errors, redirects that reach us, and 204 are unreachable
+PASS  com.flowreel.core.network.DemoProbingTest#206 without a valid Content-Range is reachable but NOT trusted for Range
+PASS  com.flowreel.core.network.DemoProbingTest#the same URL is not probed twice while its answer is fresh
+PASS  com.flowreel.core.network.DemoProbingTest#bundled videos are never probed
+PASS  com.flowreel.core.network.DemoProbingTest#a URL that just failed is not probed again until the failure expires
+PASS  com.flowreel.core.network.DemoProbingTest#206 with an unknown total length is accepted
+PASS  com.flowreel.core.network.DemoProbingTest#reachability and Range support are independent facts
+PASS  com.flowreel.core.network.DemoProbingTest#a file removed after a successful probe is noticed when playback revalidates
+PASS  com.flowreel.core.network.DemoProbingTest#a probe that throws is recorded as a failure and never escapes
+PASS  com.flowreel.core.network.DemoProbingTest#200 means the server ignored Range - playable, not seekable or resumable
+PASS  com.flowreel.core.network.DemoProbingTest#an error page served with 200 or 206 is not a video
+PASS  com.flowreel.core.network.DemoProbingTest#a successful result is trusted for a long time, then expires
+PASS  com.flowreel.core.network.DemoProbingTest#206 with a valid Content-Range is reachable and range-capable
+PASS  com.flowreel.core.network.DemoProbingTest#an unreachable video is never reported as playable
+PASS  com.flowreel.core.network.DemoProbingTest#a failure is remembered only briefly, so a recovered host comes back soon but is not hammered
+PASS  com.flowreel.core.network.DemoProbingTest#mirrors are tried in order and the first that answers wins
+PASS  com.flowreel.core.network.DemoProbingTest#a video already being probed is not probed again
+PASS  com.flowreel.core.network.DemoProbingTest#a video that is not probed yet is not playable
+PASS  com.flowreel.core.network.DemoProbingTest#revalidation falls through to the next mirror when the first is gone
+PASS  com.flowreel.core.player.pip.PipSupportTest#backgrounding then foregrounding the same screen restores eligibility
+PASS  com.flowreel.core.player.pip.PipSupportTest#the real PiP mode flag is independent of who owns eligibility
+PASS  com.flowreel.core.player.pip.PipSupportTest#triggering PiP reads the active screen's eligibility
+PASS  com.flowreel.core.player.pip.PipSupportTest#concurrent claims and releases never leave eligibility on without an owner
+PASS  com.flowreel.core.player.pip.PipSupportTest#a stale screen cannot clear the eligibility of the screen that replaced it
+PASS  com.flowreel.core.player.pip.PipSupportTest#open A, go to B, come back to A, then B's ViewModel is cleared late - A stays eligible
+PASS  com.flowreel.core.player.pip.PipSupportTest#a claim for a video that forbids PiP is not eligible but still owns the slot
+PASS  com.flowreel.core.player.pip.PipSupportTest#a claim for a PiP-capable video makes PiP eligible with that aspect ratio
+PASS  com.flowreel.core.player.pip.PipSupportTest#the owner can release, which clears eligibility and ownership
+PASS  com.flowreel.core.player.pip.PipSupportTest#releasing twice is harmless and the second call reports no change
+PASS  com.flowreel.core.player.pip.PipSupportTest#closing the active screen switches PiP off
+PASS  com.flowreel.core.player.pip.PipSupportTest#rapid navigation across several screens leaves only the last one in charge
+PASS  com.flowreel.core.ui.util.FormattersTest#relative time a few hours ago is in hours
+PASS  com.flowreel.core.ui.util.FormattersTest#duration over an hour includes it without a leading zero
+PASS  com.flowreel.core.ui.util.FormattersTest#compact count under a thousand is shown exactly
+PASS  com.flowreel.core.ui.util.FormattersTest#duration under an hour omits the hour component
+PASS  com.flowreel.core.ui.util.FormattersTest#relative time under a minute reads just now
+PASS  com.flowreel.core.ui.util.FormattersTest#compact count formats millions with one decimal
+PASS  com.flowreel.core.ui.util.SpokenFormatTest#minutes and seconds
+PASS  com.flowreel.core.ui.util.SpokenFormatTest#zero components are skipped
+PASS  com.flowreel.core.ui.util.SpokenFormatTest#singular units
+PASS  com.flowreel.core.ui.util.SpokenFormatTest#zero is spoken, not left empty
+PASS  com.flowreel.core.ui.util.SpokenFormatTest#hours minutes and seconds
+PASS  com.flowreel.core.ui.util.SpokenFormatTest#a negative duration never produces nonsense
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#delete is only offered once nothing is running
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#a complete download shows 100 percent and can only be deleted
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#byte formatting handles the extremes without overflow
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#a download at 0 percent shows 0 and may be paused or cancelled
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#an unknown total never reads as a size of zero or a negative size
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#a partial download shows its true fraction
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#every state offers at least one action, never a duplicate, and never pause together with resume
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#a completed row whose file vanished is marked FAILED and is then retryable
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#byte formatting rounds across unit boundaries instead of printing 1024
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#progress is never negative, never above 1, and never NaN or infinite
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#expiry never overflows, whether far in the future or far in the past
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#a failed download keeps its progress and offers retry and delete
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#a paused download offers resume and cancel and keeps its progress
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#expiry reads correctly at every boundary
+PASS  com.flowreel.feature.downloads.DownloadsUiStateEdgeCaseTest#an expired download reads Expired and offers retry, which re-downloads from scratch
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#failed and expired downloads offer retry
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#an active download offers pause and cancel but never resume
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#expiry reads in days, hours, soon, and expired
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#byte formatting uses binary units
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#completed downloads can only be deleted
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#paused downloads offer resume
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#progress is the downloaded fraction and never exceeds 1
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#expiry is null when the download never expires
+PASS  com.flowreel.feature.downloads.DownloadsUiStateTest#progress is null until the total size is known
+PASS  com.flowreel.feature.watch.AutoplayNextTest#never loops back to the video that just ended
+PASS  com.flowreel.feature.watch.AutoplayNextTest#does nothing when autoplay next is off
+PASS  com.flowreel.feature.watch.AutoplayNextTest#a screen further back in the stack ignores a different video ending
+PASS  com.flowreel.feature.watch.AutoplayNextTest#advances to the first related video when this screen's video ended
+PASS  com.flowreel.feature.watch.AutoplayNextTest#does nothing when there is nothing related
+PASS  com.flowreel.feature.watch.FullscreenModelTest#enter and exit are explicit and idempotent
+PASS  com.flowreel.feature.watch.FullscreenModelTest#the state is held by the model, so a rotation that rebuilds the UI cannot lose it
+PASS  com.flowreel.feature.watch.FullscreenModelTest#the button toggles between the two states
+PASS  com.flowreel.feature.watch.FullscreenModelTest#it starts out of fullscreen
+PASS  com.flowreel.feature.watch.PlaybackStartTest#the video that is already loaded is left alone, so leaving and returning does not restart it
+PASS  com.flowreel.feature.watch.PlaybackStartTest#a video that failed is started again, which is what Retry needs
+PASS  com.flowreel.feature.watch.PlaybackStartTest#a video that is not loaded yet needs starting
+PASS  com.flowreel.feature.watch.VideoLoadControllerTest#when the ViewModel is cleared mid-load, nothing is written afterwards
+PASS  com.flowreel.feature.watch.VideoLoadControllerTest#the first load failing shows the real error and nothing was loaded
+PASS  com.flowreel.feature.watch.VideoLoadControllerTest#the load counts as running until its follow-up work has finished
+PASS  com.flowreel.feature.watch.VideoLoadControllerTest#retry is ignored while the first load is still running
+PASS  com.flowreel.feature.watch.VideoLoadControllerTest#a second start while a load is running is ignored
+PASS  com.flowreel.feature.watch.VideoLoadControllerTest#many rapid retry taps start exactly one more request
+PASS  com.flowreel.feature.watch.VideoLoadControllerTest#retry after the network recovers goes Loading then Success and the error is gone
+PASS  com.flowreel.feature.watch.VideoLoadControllerTest#retry for a video that does not exist shows that real error, not the old one, and can be retried again
+PASS  com.flowreel.feature.watch.VideoLoadControllerTest#another Watch screen loading a related video does not disturb this screen's retry
+SUMMARY run=142 failed=0 ignored=0
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics
+
+=== COVERAGE: what this run did NOT check ===
+  unit-test methods declared in src/test: 219;  executed here: 142;  NOT executed: 77
+  source/test files not attempted: 144;  dropped after failing to compile: 12
+  instrumented (androidTest) test methods: 16 - never run by this script
+
+wrote /tmp/V/TEST_STATUS_fresh.md: {'declared': 235, 'passed': 142, 'failed': 0, 'not_run': 93}
+RESULT: PARTIAL - 142 test methods executed and passed; 77 of 219 declared unit-test methods were NOT executed, and 144 files were not attempted

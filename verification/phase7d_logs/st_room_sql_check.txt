@@ -1,0 +1,4 @@
+ok    self-test: the untouched tree is clean
+ok    self-test: a @Query naming a table that does not exist is caught
+ok    self-test: an entity that disagrees with its migration (nullability) is caught
+RESULT: PASS - the script's own self-test

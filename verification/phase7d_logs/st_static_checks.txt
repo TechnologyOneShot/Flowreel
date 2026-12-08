@@ -1,0 +1,6 @@
+ok    self-test: 'balanced braces' detects its planted fault
+ok    self-test: 'imports resolve' detects its planted fault
+ok    self-test: 'no missing imports' detects its planted fault
+ok    self-test: 'module dependencies declared' detects its planted fault
+ok    self-test: 'demo assets exist' detects its planted fault
+RESULT: PASS - the script's own self-test

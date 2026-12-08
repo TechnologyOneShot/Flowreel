@@ -1,0 +1,29 @@
+*.iml
+.gradle/
+/local.properties
+.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.hprof
+.kotlin/
+
+# Per-module build output
+**/build/
+
+# Keystores — never commit signing material
+*.jks
+*.keystore
+keystore.properties
+
+# Python bytecode (the verification scripts)
+__pycache__/
+*.pyc
+scripts/.venv/
+# local test jars for the JVM harness (scripts/_toolchain.py)
+scripts/.jars/
+# output of scripts/verify_on_device.sh
+/verification/run-*/

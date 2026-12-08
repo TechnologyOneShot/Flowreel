@@ -1,0 +1,4 @@
+ok    self-test: valid Kotlin has no errors
+ok    self-test: an annotated function type (the Compose idiom) is accepted
+ok    self-test: a missing parenthesis and brace are reported
+RESULT: PASS - the script's own self-test

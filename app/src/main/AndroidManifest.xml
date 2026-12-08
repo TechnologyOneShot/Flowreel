@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Phase 1 permissions the app module itself needs. FOREGROUND_SERVICE,
+         FOREGROUND_SERVICE_MEDIA_PLAYBACK, POST_NOTIFICATIONS, and WAKE_LOCK
+         are declared in :core:player's own manifest (Phase 4) — merged in
+         automatically, not duplicated here. Downloaded files (Phase 5) are
+         stored in app-private external storage (Context.getExternalFilesDir),
+         which needs no storage permission on any currently-supported
+         Android version — see DOWNLOADS.md. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Android 11+ package visibility: lets the OIDC sign-in flow (AppAuth)
+         discover installed browsers and a Custom Tabs provider. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".FlowreelApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Flowreel"
+        tools:targetApi="36">
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|uiMode"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:supportsPictureInPicture="true"
+            android:theme="@style/Theme.Flowreel">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- Deep link entry point for shared videos (Section 37). The
+                 https branch requires a Digital Asset Links file published at
+                 flowreel.example.com before android:autoVerify can actually
+                 verify — that publication step lands in Phase 6 alongside
+                 the real backend domain. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="flowreel" android:host="video" />
+                <data android:scheme="https" android:host="flowreel.example.com" />
+            </intent-filter>
+        </activity>
+
+        <!-- Section 14/54 (Phase 5) — WorkManager's default, automatic
+             initialization is disabled so FlowreelApplication's own
+             Configuration.Provider (wired to Hilt's WorkerFactory) takes
+             over instead; without this, @HiltWorker classes like
+             DownloadWorker cannot receive their injected dependencies. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
+    </application>
+</manifest>

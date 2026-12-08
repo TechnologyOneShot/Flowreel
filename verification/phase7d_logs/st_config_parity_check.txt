@@ -1,0 +1,2 @@
+ok    self-test: changing one reserved suffix in the Gradle copy is detected as a disagreement
+RESULT: PASS - the script's own self-test

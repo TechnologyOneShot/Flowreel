@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DEBUG BUILDS ONLY. This file overrides src/main's strict policy (which
+     refuses all cleartext) through the debug source set, so it cannot ship in
+     a release build. See SECURITY.md. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+
+    <!-- A backend running on your dev machine, seen from the emulator
+         (10.0.2.2 is the emulator's alias for the host's loopback):
+         ./gradlew :app:assembleDebug -Pflowreel.apiBaseUrl=http://10.0.2.2:8080/v1/ -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+
+    <!-- Honored only when the app is debuggable: trust a proxy CA you installed
+         (mitmproxy, Charles) so you can inspect your own traffic. -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

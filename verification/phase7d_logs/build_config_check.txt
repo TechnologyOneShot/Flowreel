@@ -1,0 +1,6 @@
+ok    catalog accessors exist
+ok    placeholder rules agree (BackendConfig.kt = app/build.gradle.kts)
+ok    Room schema export is wired (location + androidTest assets)
+ok    manifest components declare android:exported
+ok    resource references resolve
+RESULT: PASS - none of the mistakes it looks for was found (text-based: ignores resource qualifiers)

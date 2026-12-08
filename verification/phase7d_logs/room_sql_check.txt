@@ -1,0 +1,4 @@
+entities found: 12 -> ['creators', 'downloads', 'history', 'playback_positions', 'playlist_items', 'playlists', 'remote_keys', 'search_history', 'settings', 'video_feed_entries', 'videos', 'watch_later']
+@Query statements checked against the entity schema: 45; failing: 0
+migration statements run in real SQLite: 5; tables they create and compare to their entity: ['remote_keys', 'video_feed_entries']; failing: 0
+RESULT: PASS - every @Query and migration statement is valid in real SQLite against the entity schema
