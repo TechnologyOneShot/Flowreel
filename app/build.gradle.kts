@@ -1,3 +1,7 @@
+import java.io.StringReader
+import java.net.URI
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -35,7 +39,7 @@ val reservedPlaceholderDomains = listOf("example.com", "example.org", "example.n
 val reservedPlaceholderSuffixes = listOf(".example", ".test", ".invalid")
 val localDevelopmentHosts = listOf("localhost", "127.0.0.1", "10.0.2.2")
 fun hostOf(url: String): String? =
-    runCatching { java.net.URI(url.trim()).host?.lowercase() }.getOrNull()?.takeIf { it.isNotEmpty() }
+    runCatching { URI(url.trim()).host?.lowercase() }.getOrNull()?.takeIf { it.isNotEmpty() }
 fun isPlaceholderUrl(url: String): Boolean {
     val host = hostOf(url) ?: return false
     return reservedPlaceholderDomains.any { host == it || host.endsWith(".$it") } || reservedPlaceholderSuffixes.any { host.endsWith(it) }
@@ -44,7 +48,7 @@ fun backendUrlProblems(name: String, url: String, requireTrailingSlash: Boolean)
     if (url.isBlank()) return listOf("$name is empty")
     val problems = mutableListOf<String>()
     if (url.any { it.isWhitespace() }) problems += "$name contains whitespace"
-    val uri = runCatching { java.net.URI(url) }.getOrNull() ?: return problems + "$name is not a valid URL"
+    val uri = runCatching { URI(url) }.getOrNull() ?: return problems + "$name is not a valid URL"
     val host = uri.host?.lowercase()
     if (host.isNullOrEmpty()) problems += "$name has no host"
     when (uri.scheme?.lowercase()) {
@@ -74,9 +78,9 @@ val demoMode = booleanProperty("flowreel.demo") ?: isPlaceholderUrl(apiBaseUrl)
 // neither present the release build is simply left unsigned, which is exactly
 // what CI wants for its R8 check. Read through `providers` so the
 // configuration cache notices when the file changes.
-val keystoreProperties = java.util.Properties().apply {
+val keystoreProperties = Properties().apply {
     providers.fileContents(rootProject.layout.projectDirectory.file("keystore.properties"))
-        .asText.orNull?.let { load(java.io.StringReader(it)) }
+        .asText.orNull?.let { load(StringReader(it)) }
 }
 
 fun signingValue(property: String, env: String): String? =
