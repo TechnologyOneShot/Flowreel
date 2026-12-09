@@ -1,0 +1,8 @@
+7:* What went wrong:
+22:* Exception is:
+91:	at org.gradle.internal.serialize.codecs.core.WorkNodeCodec.handleBuildOperationExceptions(WorkNodeCodec.kt:281)
+248:Caused by: org.gradle.api.internal.artifacts.ivyservice.TypedResolveException: Could not resolve all files for configuration ':app:debugRuntimeClasspath'.
+249:	at org.gradle.api.internal.artifacts.ResolveExceptionMapper.mapFailure(ResolveExceptionMapper.java:73)
+250:	at org.gradle.api.internal.artifacts.ResolveExceptionMapper.mapFailures(ResolveExceptionMapper.java:65)
+272:Caused by: org.gradle.internal.resolve.ModuleVersionNotFoundException: Could not find androidx.core:core-splashscreen:1.1.0.
+280:BUILD FAILED in 47s
