@@ -1,0 +1,10 @@
+123:> Task :app:checkDebugAarMetadata FAILED
+131:* What went wrong:
+132:Execution failed for task ':app:checkDebugAarMetadata'.
+233:* Exception is:
+234:org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:checkDebugAarMetadata'.
+244:	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+267:Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing com.android.build.gradle.internal.tasks.CheckAarMetadataWorkAction
+369:	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+392:Caused by: java.lang.RuntimeException: 8 issues were found when checking AAR metadata:
+515:BUILD FAILED in 57s
