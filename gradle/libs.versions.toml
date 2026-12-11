@@ -16,7 +16,7 @@
 
 [versions]
 agp = "8.13.2"
-kotlin = "2.2.21"
+kotlin = "2.5.0"
 ksp = "2.2.21-2.0.5" # tag exists (Phase 7). 2.2.21-2.0.2, used before, does not — the first build would have failed here.
 coreKtx = "1.18.0"
 activityCompose = "1.12.3"
