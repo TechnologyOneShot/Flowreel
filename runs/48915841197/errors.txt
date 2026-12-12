@@ -1,0 +1,14 @@
+543:> Task :app:compileDebugKotlin FAILED
+544:e: file:///home/runner/work/Flowreel/Flowreel/app/src/main/java/com/flowreel/app/FlowreelApplication.kt:68:14 Unresolved reference 'crossfade'.
+545:e: file:///home/runner/work/Flowreel/Flowreel/app/src/main/java/com/flowreel/app/navigation/FlowreelBottomBar.kt:40:24 Type 'State<NavBackStackEntry?>' has no method 'getValue(Nothing?, KProperty0<*>)', so it cannot serve as a delegate.
+546:e: file:///home/runner/work/Flowreel/Flowreel/app/src/main/java/com/flowreel/app/navigation/FlowreelNavHost.kt:45:24 Type 'State<NavBackStackEntry?>' has no method 'getValue(Nothing?, KProperty0<*>)', so it cannot serve as a delegate.
+551:* What went wrong:
+552:Execution failed for task ':app:compileDebugKotlin'.
+561:* Exception is:
+562:org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:compileDebugKotlin'.
+572:	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+595:Caused by: org.gradle.workers.internal.DefaultWorkerExecutor$WorkExecutionException: A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+702:	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+725:Caused by: org.jetbrains.kotlin.gradle.tasks.CompilationErrorException: Compilation error. See log for more details
+726:	at org.jetbrains.kotlin.gradle.tasks.TasksUtilsKt.throwExceptionIfCompilationFailed(tasksUtils.kt:21)
+758:BUILD FAILED in 1m 6s
