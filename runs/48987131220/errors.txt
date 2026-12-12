@@ -1,0 +1,13 @@
+551:* What went wrong:
+572:* Exception is:
+652:	at org.gradle.internal.serialize.codecs.core.WorkNodeCodec.handleBuildOperationExceptions(WorkNodeCodec.kt:281)
+809:Caused by: org.gradle.api.internal.artifacts.ivyservice.TypedResolveException: Could not resolve all files for configuration ':core:model:testCompileClasspath'.
+810:	at org.gradle.api.internal.artifacts.ResolveExceptionMapper.mapFailures(ResolveExceptionMapper.java:61)
+861:Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve junit:junit:4.13.2.
+864:Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve junit:junit:4.13.2.
+865:Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2.pom'.
+866:	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
+867:	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
+1071:	at org.gradle.internal.serialize.codecs.core.WorkNodeCodec.handleBuildOperationExceptions(WorkNodeCodec.kt:281)
+1228:Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2.pom'. Received status code 429 from server: Too Many Requests
+1253:BUILD FAILED in 8s

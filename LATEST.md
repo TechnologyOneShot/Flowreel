@@ -1,7 +1,7 @@
-# Flowreel build, run 48915841197
+# Flowreel build, run 48987131220
 - unpack job: **success**
-- build job: **failure**
-- page: https://github.com/TechnologyOneShot/Flowreel/actions/runs/48915841197
+- build job: **success**
+- page: https://github.com/TechnologyOneShot/Flowreel/actions/runs/48987131220
 
 ## Unit-test summary
 NO TEST REPORTS FOUND - no tests were executed.
