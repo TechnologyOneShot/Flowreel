@@ -30,7 +30,7 @@ class PlaybackErrorMappingTest {
 
     @Test
     fun `an unsupported DRM scheme cannot be fixed by retrying`() {
-        val error = playbackErrorFor(PlaybackException.ERROR_CODE_DRM_UNSUPPORTED_SCHEME)
+        val error = playbackErrorFor(PlaybackException.ERROR_CODE_DRM_SCHEME_UNSUPPORTED)
 
         assertThat(error.isRecoverable).isFalse()
     }
@@ -50,7 +50,7 @@ class PlaybackErrorMappingTest {
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
             PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS,
             PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED,
-            PlaybackException.ERROR_CODE_DRM_UNSUPPORTED_SCHEME,
+            PlaybackException.ERROR_CODE_DRM_SCHEME_UNSUPPORTED,
         )
         for (code in codes) {
             assertThat(playbackErrorFor(code).message).matches(".*[a-z]{3,}.*\\.")

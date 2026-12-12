@@ -94,7 +94,7 @@ internal fun playbackErrorFor(errorCode: Int): DomainError.Playback = when (erro
     PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS,
     PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND ->
         DomainError.Playback(message = "This video isn't available right now. Try again in a moment.", isRecoverable = true)
-    PlaybackException.ERROR_CODE_DRM_UNSUPPORTED_SCHEME ->
+    PlaybackException.ERROR_CODE_DRM_SCHEME_UNSUPPORTED ->
         DomainError.Playback(message = "This video can't be played on this device.", isRecoverable = false)
     else ->
         DomainError.Playback(message = "This video can't be played right now.", isRecoverable = true)
