@@ -11,6 +11,8 @@ data class SettingsUiState(
     val downloadNotificationsEnabled: Boolean = true,
     val appVersion: String = "",
     val isDemoMode: Boolean = false,
+    /** Demo mode whose videos are real (PeerTube and the Internet Archive) instead of the built-in samples. */
+    val isOpenContent: Boolean = false,
     /** What the app talks to: the backend's host, or the demo label (see BackendConfig.backendLabel). */
     val backendLabel: String = "",
 )

@@ -73,6 +73,14 @@ run {
 // would just show an error. Force it with -Pflowreel.demo=true|false; a release build refuses it (see below).
 val demoMode = booleanProperty("flowreel.demo") ?: isPlaceholderUrl(apiBaseUrl)
 
+// What fills the app while there is no backend of our own: `open` = real videos from PeerTube and the Internet Archive (read-only,
+// see OpenContentInterceptor); `demo` = the built-in sample catalog. A build with a real backend uses neither.
+val contentSourceProperty = (findProperty("flowreel.contentSource") as String?) ?: "open"
+if (contentSourceProperty != "open" && contentSourceProperty != "demo") {
+    throw GradleException("-Pflowreel.contentSource must be exactly 'open' or 'demo', but was '$contentSourceProperty'.")
+}
+val openContent = demoMode && contentSourceProperty == "open"
+
 // Signing material is read from a git-ignored keystore.properties or from
 // environment variables — never from a committed file (Section 39/57). With
 // neither present the release build is simply left unsigned, which is exactly
@@ -117,6 +125,7 @@ android {
         buildConfigField("String", "OIDC_ISSUER_URL", "\"$oidcIssuerUrl\"")
         buildConfigField("String", "OIDC_CLIENT_ID", "\"$oidcClientId\"")
         buildConfigField("boolean", "DEMO_MODE", demoMode.toString())
+        buildConfigField("boolean", "OPEN_CONTENT", "$openContent")
         buildConfigField("String", "OIDC_REDIRECT_URI", "\"com.flowreel.app:/oauth2redirect\"")
         // AppAuth's RedirectUriReceiverActivity needs the scheme as a
         // manifest placeholder, and it must match OIDC_REDIRECT_URI above.

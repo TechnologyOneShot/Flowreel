@@ -78,7 +78,7 @@ fun HomeScreen(
                 .padding(innerPadding),
         ) {
             if (viewModel.isDemoMode) {
-                DemoBanner()
+                DemoBanner(openContent = viewModel.isOpenContent)
             }
             if (uiState.isOffline) {
                 OfflineBanner()

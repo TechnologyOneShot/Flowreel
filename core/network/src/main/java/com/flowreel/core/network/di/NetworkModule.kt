@@ -3,6 +3,7 @@ package com.flowreel.core.network.di
 import com.flowreel.core.network.api.FlowreelApiService
 import com.flowreel.core.network.api.RefreshApiService
 import com.flowreel.core.network.demo.DemoBackendInterceptor
+import com.flowreel.core.network.open.OpenContentInterceptor
 import com.flowreel.core.network.interceptor.AuthInterceptor
 import com.flowreel.core.network.interceptor.ResponseValidationInterceptor
 import com.flowreel.core.network.interceptor.TokenAuthenticator
@@ -43,6 +44,7 @@ object NetworkModule {
         json: Json,
         @Named("apiBaseUrl") baseUrl: String,
         @Named("demoMode") demoMode: Boolean,
+        @Named("openContent") openContent: Boolean,
         @Named("isDebugBuild") isDebugBuild: Boolean,
     ): OkHttpClient = NetworkFactory.client(
         authInterceptor = authInterceptor,
@@ -50,7 +52,10 @@ object NetworkModule {
         authenticator = tokenAuthenticator,
         loggingLevel = if (isDebugBuild) HttpLoggingInterceptor.Level.BASIC else HttpLoggingInterceptor.Level.NONE,
         // Demo mode (no real backend configured): sample content answered in-process. See DEMO.md.
-        demoInterceptor = if (demoMode) DemoBackendInterceptor(json, baseUrl.toHttpUrl().encodedPath) else null,
+        demoInterceptor = if (demoMode) {
+            val demo = DemoBackendInterceptor(json, baseUrl.toHttpUrl().encodedPath)
+            if (openContent) OpenContentInterceptor(json, baseUrl.toHttpUrl().encodedPath, demo) else demo
+        } else null,
     )
 
     /** Used only for token refresh. Separate on purpose: see [RefreshApiService]. */

@@ -121,4 +121,10 @@ class BackendConfigTest {
         assertThat(BackendConfig.backendLabel("https://api.real-service.io/v1/", demoMode = false)).isEqualTo("api.real-service.io")
         assertThat(BackendConfig.backendLabel("not a url", demoMode = false)).isEqualTo("Unknown")
     }
+
+    @Test
+    fun `open content has its own label, and a real backend is never called open content`() {
+        assertThat(BackendConfig.backendLabel("https://api.flowreel.example.com/v1/", demoMode = true, openContent = true)).isEqualTo("Open content (PeerTube + Internet Archive)")
+        assertThat(BackendConfig.backendLabel("https://api.real-service.io/v1/", demoMode = false, openContent = true)).isEqualTo("api.real-service.io")
+    }
 }

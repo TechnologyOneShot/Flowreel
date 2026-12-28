@@ -37,4 +37,8 @@ object NetworkConfigModule {
     @Provides
     @Named("demoMode")
     fun provideDemoMode(): Boolean = BuildConfig.DEMO_MODE
+
+    @Provides
+    @Named("openContent")
+    fun provideOpenContent(): Boolean = BuildConfig.OPEN_CONTENT
 }

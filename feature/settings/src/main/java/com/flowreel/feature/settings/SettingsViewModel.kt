@@ -28,11 +28,12 @@ class SettingsViewModel @Inject constructor(
     // The *application* context (Rule 6) — only used to read this app's version name.
     @ApplicationContext context: Context,
     @Named("demoMode") demoMode: Boolean,
+    @Named("openContent") openContent: Boolean,
     @Named("apiBaseUrl") apiBaseUrl: String,
 ) : ViewModel() {
 
     private val appVersion: String = readVersionName(context)
-    private val backendLabel: String = BackendConfig.backendLabel(apiBaseUrl, demoMode)
+    private val backendLabel: String = BackendConfig.backendLabel(apiBaseUrl, demoMode, openContent)
 
     // `combine` only goes up to five typed flows, so the sixth is folded in a
     // second step rather than reaching for an untyped array overload.
@@ -51,6 +52,7 @@ class SettingsViewModel @Inject constructor(
             wifiOnlyDownloads = wifiOnly,
             appVersion = appVersion,
             isDemoMode = demoMode,
+            isOpenContent = openContent,
             backendLabel = backendLabel,
         )
     }
@@ -59,7 +61,7 @@ class SettingsViewModel @Inject constructor(
         baseState,
         settingsRepository.observeDownloadNotificationsEnabled(),
     ) { base, downloadNotifications -> base.copy(downloadNotificationsEnabled = downloadNotifications) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState(appVersion = appVersion, isDemoMode = demoMode, backendLabel = backendLabel))
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState(appVersion = appVersion, isDemoMode = demoMode, isOpenContent = openContent, backendLabel = backendLabel))
 
     fun setThemeMode(mode: ThemeMode) = perform { settingsRepository.setThemeMode(mode) }
     fun setDynamicColor(enabled: Boolean) = perform { settingsRepository.setDynamicColorEnabled(enabled) }

@@ -33,6 +33,7 @@ class HomeViewModel @Inject constructor(
     private val watchLaterRepository: WatchLaterRepository,
     networkMonitor: NetworkMonitor,
     @Named("demoMode") val isDemoMode: Boolean,
+    @Named("openContent") val isOpenContent: Boolean,
 ) : ViewModel() {
 
     private val selectedCategory = MutableStateFlow<VideoCategory?>(null)

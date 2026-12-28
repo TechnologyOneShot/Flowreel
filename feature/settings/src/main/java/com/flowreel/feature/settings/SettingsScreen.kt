@@ -183,9 +183,14 @@ fun SettingsScreen(
             if (state.isDemoMode) {
                 item(key = "demo_mode") {
                     ListItem(
-                        headlineContent = { Text("Demo mode") },
+                        headlineContent = { Text(if (state.isOpenContent) "Open content" else "Demo mode") },
                         supportingContent = {
                             Text(
+                                if (state.isOpenContent) {
+                                    "No backend of our own is configured, so the videos here are real ones read live from PeerTube and the Internet Archive " +
+                                        "(free, open sources). The app is read-only for them: the account is a simulated local one, and liking, following and " +
+                                        "commenting are not available. Downloads are not offered yet. Point the app at a backend with -Pflowreel.apiBaseUrl (see BACKEND.md)."
+                                } else
                                 "No backend is configured, so Flowreel is showing built-in sample content and a fake account. " +
                                     "Likes, follows, comments and playlists you make here are simulated in this app's memory — " +
                                     "none of it is saved on any server, and it is lost when the app closes. " +

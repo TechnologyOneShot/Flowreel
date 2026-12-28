@@ -60,6 +60,9 @@ object BackendConfig {
         if (clientId.isBlank() || clientId.any { it.isWhitespace() }) listOf("the OIDC client id must be non-blank and contain no whitespace") else emptyList()
 
     /** What Settings shows for the backend in use. */
-    fun backendLabel(apiBaseUrl: String, demoMode: Boolean): String =
-        if (demoMode) "Demo (built-in sample data)" else hostOf(apiBaseUrl) ?: "Unknown"
+    fun backendLabel(apiBaseUrl: String, demoMode: Boolean, openContent: Boolean = false): String = when {
+        demoMode && openContent -> "Open content (PeerTube + Internet Archive)"
+        demoMode -> "Demo (built-in sample data)"
+        else -> hostOf(apiBaseUrl) ?: "Unknown"
+    }
 }
