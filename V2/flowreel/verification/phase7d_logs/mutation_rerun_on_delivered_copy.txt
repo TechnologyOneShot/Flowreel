@@ -1,0 +1,33 @@
+ROUND 1 - PiP ownership + Retry guards
+  MUTATED: PipSupport.release no longer checks ownership (the original PiP bug)
+  MUTATED: VideoLoadController: single-flight guard removed (duplicate retry requests)
+  MUTATED: VideoLoadController: retry accepted from any state
+  harness exit=1 (1 = a test failed, as intended); SUMMARY run/failed = ('142', '8')
+    RED  PipSupportTest :: a stale screen cannot clear the eligibility of the screen that replaced it
+    RED  PipSupportTest :: open A, go to B, come back to A, then B's ViewModel is cleared late - A stays eligible
+    RED  PipSupportTest :: releasing twice is harmless and the second call reports no change
+    RED  PipSupportTest :: rapid navigation across several screens leaves only the last one in charge
+    RED  VideoLoadControllerTest :: the load counts as running until its follow-up work has finished
+    RED  VideoLoadControllerTest :: retry is ignored while the first load is still running
+    RED  VideoLoadControllerTest :: a second start while a load is running is ignored
+    RED  VideoLoadControllerTest :: many rapid retry taps start exactly one more request
+  failing tests outside the mutated areas: 0
+ROUND 2 - config, downloads, probe
+  MUTATED: placeholder = URL contains the text example.com (substring bug)
+  MUTATED: formatBytes: no promotion across the rounding boundary
+  MUTATED: formatExpiry: overflow-prone subtraction
+  MUTATED: DownloadSizes: unknown length (-1) added to the offset
+  MUTATED: ProbeEvaluator: HTTP 200 counted as Range support
+  harness exit=1 (1 = a test failed, as intended); SUMMARY run/failed = ('142', '9')
+    RED  BackendConfigTest :: host parsing is case-insensitive and tolerates surrounding whitespace
+    RED  BackendConfigTest :: a text that merely mentions example dot com in the path or query is not a placeholder
+    RED  BackendConfigTest :: the reserved example domains and their subdomains are placeholders
+    RED  BackendConfigTest :: the reserved TLDs are placeholders
+    RED  BackendConfigTest :: a real host whose name merely CONTAINS the text example dot com is not a placeholder
+    RED  DownloadSizesTest :: an unknown length is recorded as not-announced, never as -1 or offset minus 1
+    RED  DemoProbingTest :: 200 means the server ignored Range - playable, not seekable or resumable
+    RED  DownloadsUiStateEdgeCaseTest :: byte formatting rounds across unit boundaries instead of printing 1024
+    RED  DownloadsUiStateEdgeCaseTest :: expiry never overflows, whether far in the future or far in the past
+  failing tests outside the mutated areas: 0
+
+TOTAL tests that went red against the re-introduced bugs: 17

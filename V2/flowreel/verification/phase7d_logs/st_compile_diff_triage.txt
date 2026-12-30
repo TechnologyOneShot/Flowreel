@@ -1,0 +1,5 @@
+ok    self-test: an identical tree has no new errors -> PASS
+ok    self-test: a new use of an unresolved library name is NOT reported (it is expected)
+ok    self-test: a suspend function called from ordinary code IS reported as actionable -> FAIL
+RESULT: PASS - the script's own self-test
+exit=0

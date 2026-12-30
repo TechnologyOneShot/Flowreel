@@ -1,0 +1,17 @@
+ok  okhttp 5.4.0  (tag parent-5.4.0)
+ok  retrofit 3.0.0  (tag 3.0.0)
+ok  coil 3.2.0  (tag 3.2.0)
+ok  appauth 0.11.1  (tag 0.11.1)
+ok  kotlin 2.2.21  (tag v2.2.21)
+ok  ksp 2.2.21-2.0.5  (tag 2.2.21-2.0.5)
+ok  mockk 1.13.13  (tag 1.13.13)
+ok  turbine 1.2.0  (tag 1.2.0)
+ok  truth 1.4.4  (tag v1.4.4)
+ok  hiltAndroid 2.60  (tag dagger-2.60)
+ok  kotlinxCoroutines 1.10.1  (tag 1.10.1)
+ok  kotlinxSerializationJson 1.7.3  (tag v1.7.3)
+ok  media3 1.10.1  (tag 1.10.1)
+ok  leakcanary 2.14  (tag v2.14)
+
+UNVERIFIED by design (published on Google Maven only): agp, composeBom, coreKtx, activityCompose, lifecycle, splashscreen, navigationCompose, room, paging, datastore, securityCrypto, workManager, androidxTestExtJunit, espresso, hiltAndroidxExt
+RESULT: PARTIAL - 14 versions confirmed on GitHub; 0 not reachable; 15 cannot be checked here at all

@@ -1,0 +1,2 @@
+ok    self-test: removing the @Named("demoMode") provider is reported as a missing binding
+RESULT: PASS - the script's own self-test

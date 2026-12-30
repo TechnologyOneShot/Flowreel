@@ -1,0 +1,2 @@
+233 Kotlin files parsed; 0 with syntax errors
+RESULT: PASS - all 233 Kotlin files parse (syntax only: no types, no imports)

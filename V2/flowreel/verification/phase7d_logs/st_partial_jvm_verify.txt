@@ -1,0 +1,8 @@
+ok    self-test: a passing test is reported PASS
+ok    self-test: a failing test is reported FAIL with its reason
+ok    self-test: the failure sets the verdict to FAIL
+ok    self-test: a file importing Android is listed as NOT attempted, not silently dropped
+ok    self-test: a test file importing Android is listed too
+ok    self-test: declared vs executed is counted (3 declared, 2 ran)
+ok    self-test: everything that ran passed but a file was not attempted -> PARTIAL, not PASS
+RESULT: PASS - the harness's own self-test

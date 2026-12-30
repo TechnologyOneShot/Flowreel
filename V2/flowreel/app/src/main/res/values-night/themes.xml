@@ -1,0 +1,5 @@
+<resources>
+    <!-- Dark twin of values/themes.xml, so the window isn't a white flash
+         before the first Compose frame on a dark-mode device. -->
+    <style name="Theme.Flowreel" parent="android:Theme.Material.NoActionBar" />
+</resources>

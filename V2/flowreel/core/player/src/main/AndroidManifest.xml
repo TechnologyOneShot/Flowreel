@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Section 10/11 — declared here rather than in :app's manifest, so
+         this module is self-contained: anything depending on :core:player
+         gets the service and the permissions it needs correctly merged in
+         via AGP's manifest merger, without :app needing to know this
+         module's internal implementation details (Phase 1 flagged these as
+         "added in Phase 4" in a comment in :app's manifest — this is that
+         addition, just scoped to the module that actually needs them). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application>
+        <service
+            android:name=".service.FlowreelPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+    </application>
+
+</manifest>

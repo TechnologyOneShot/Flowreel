@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and below (android:fullBackupContent). See SECURITY.md.
+
+     Shared preferences hold the encrypted session (AuthTokenStore). Its AES
+     key lives in the hardware-backed Android Keystore and can never move to
+     another device — restoring the ciphertext without the key makes
+     EncryptedSharedPreferences fail to open, so a restored install would
+     crash or lose its session instead of simply starting signed out.
+     Downloads (app-private external storage) are large, licensed, and
+     device-bound, so they're not backed up either. The Room database and
+     DataStore settings are fine to restore: a restored "completed" download
+     whose file is missing is detected and marked failed, not played. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="external" path="." />
+</full-backup-content>

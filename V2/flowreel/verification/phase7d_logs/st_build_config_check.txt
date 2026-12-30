@@ -1,0 +1,6 @@
+ok    self-test: 'catalog accessors exist' detects its planted fault
+ok    self-test: 'Room schema export is wired (location + androidTest assets)' detects its planted fault
+ok    self-test: 'placeholder rules agree (BackendConfig.kt = app/build.gradle.kts)' detects its planted fault
+ok    self-test: 'manifest components declare android:exported' detects its planted fault
+ok    self-test: 'resource references resolve' detects its planted fault
+RESULT: PASS - the script's own self-test

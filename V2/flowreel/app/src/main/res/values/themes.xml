@@ -1,0 +1,9 @@
+<resources>
+    <!-- Only the window before Compose takes over in setContent {} — all real
+         theming (colors, typography, dark mode) lives in :core:designsystem's
+         FlowreelTheme. The parent is a *framework* theme on purpose: the XML
+         "Theme.Material3.*" themes come from com.google.android.material,
+         which this Compose-only project doesn't depend on (referencing one
+         here fails resource linking). -->
+    <style name="Theme.Flowreel" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

@@ -1,0 +1,2 @@
+4175 unresolved-reference errors; 125 distinct names not declared or imported; 0 not on the reviewed baseline
+RESULT: PASS - every unresolved name is on the reviewed baseline of external-library members (this check cannot see wrong signatures or external types)

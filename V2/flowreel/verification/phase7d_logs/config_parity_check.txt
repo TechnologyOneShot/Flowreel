@@ -1,0 +1,2 @@
+33 URLs compared; 0 disagree
+RESULT: PASS - both copies agree on every URL; the Gradle copy compiles and runs (the rest of the Gradle script is not exercised)

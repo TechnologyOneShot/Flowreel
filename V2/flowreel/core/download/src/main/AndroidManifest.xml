@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Section 14/38 — downloads run as a foreground service (via WorkManager's
+         setForeground) so a long transfer on a slow connection isn't cut off
+         by Android's background-execution limits, and so the user can see it.
+         POST_NOTIFICATIONS is declared in :core:player and requested at
+         runtime by :app. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <application>
+        <!-- Android 14+ requires every foreground service to declare a type.
+             WorkManager's own SystemForegroundService declares none, so it's
+             merged in here as "dataSync" (the documented approach). -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="dataSync"
+            tools:node="merge" />
+    </application>
+
+</manifest>

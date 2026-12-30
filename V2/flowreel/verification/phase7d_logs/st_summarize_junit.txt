@@ -1,0 +1,6 @@
+ok    self-test: no reports at all -> SKIPPED, not a table of zeros
+ok    self-test: all passing -> PASS
+ok    self-test: a failure -> FAIL, with its message listed
+ok    self-test: totals are tests minus failed minus skipped (3 tests, 1 failed, 1 skipped -> 1 passed)
+ok    self-test: skipped tests are never counted as passed -> PARTIAL
+RESULT: PASS - the script's own self-test

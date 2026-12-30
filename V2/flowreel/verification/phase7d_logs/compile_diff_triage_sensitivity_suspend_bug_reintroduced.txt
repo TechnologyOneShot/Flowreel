@@ -1,0 +1,26 @@
+whole-project compile without Android jars: baseline 215 files / 4323 errors; new 233 files / 4534 errors
+
+new messages other than 'unresolved reference': 22 (1 actionable)
+  cascade?    FlowreelDatabaseCreationTest.kt    x1  annotation argument must be a compile-time constant.
+  cascade?    FlowreelDatabaseCreationTest.kt    x4  cannot infer type for type parameter 'T'. Specify it explicitly.
+  cascade?    FlowreelDatabaseCreationTest.kt    x2  cannot infer type for type parameter 'R'. Specify it explicitly.
+  cascade?    FlowreelDatabaseCreationTest.kt    x2  cannot infer type for type parameter 'E'. Specify it explicitly.
+  cascade?    FlowreelMigrationTest.kt           x1  annotation argument must be a compile-time constant.
+  cascade?    FlowreelMigrationTest.kt           x7  cannot infer type for type parameter 'R'. Specify it explicitly.
+  cascade?    FlowreelMigrationTest.kt           x18  cannot infer type for type parameter 'T'. Specify it explicitly.
+  cascade?    FlowreelMigrationTest.kt           x1  cannot infer type for type parameter 'E'. Specify it explicitly.
+  cascade?    FlowreelMigrationTest.kt           x1  function invocation 'count()' expected.
+  cascade?    FlowreelMigrationTest.kt           x1  cannot infer type for type parameter 'A'. Specify it explicitly.
+  cascade?    FlowreelMigrationTest.kt           x1  cannot infer type for type parameter 'B'. Specify it explicitly.
+  cascade?    HttpDemoProbe.kt                   x1  inapplicable candidate(s): fun <K> TRY_CALL(vararg branches: K): K
+  cascade?    HttpDemoProbe.kt                   x2  cannot infer type for type parameter 'T'. Specify it explicitly.
+  cascade?    HttpDemoProbe.kt                   x1  cannot infer type for type parameter 'R'. Specify it explicitly.
+  cascade?    FullscreenSystemBars.kt            x2  cannot infer type for type parameter 'T'. Specify it explicitly.
+  cascade?    FullscreenSystemBars.kt            x1  cannot infer type for type parameter 'R'. Specify it explicitly.
+  cascade?    PlayerSurface.kt                   x1  cannot infer type for value parameter 'visibility'. Specify it explicitly.
+  cascade?    SettingsScreen.kt                  x1  cannot infer type for type parameter 'R'. Specify it explicitly.
+  cascade?    SettingsScreen.kt                  x1  cannot infer type for type parameter 'C'. Specify it explicitly.
+  cascade?    WatchScreen.kt                     x2  cannot infer type for type parameter 'T'. Specify it explicitly.
+  cascade?    WatchScreen.kt                     x1  cannot infer type for type parameter 'R'. Specify it explicitly.
+  ACTIONABLE WatchViewModel.kt                  x1  suspend function 'suspend fun startPlaybackIfNeeded(): Unit' can only be called from a coroutine or another su
+RESULT: FAIL - 1 new error(s) that do not come from a missing library
