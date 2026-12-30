@@ -1,0 +1,150 @@
+> Task :core:data:copyDebugJniLibsProjectOnly
+> Task :core:database:mergeDebugJniLibFolders
+> Task :core:common:copyDebugJniLibsProjectOnly
+> Task :core:database:mergeDebugNativeLibs NO-SOURCE
+> Task :core:designsystem:mergeDebugJniLibFolders
+> Task :core:designsystem:mergeDebugNativeLibs NO-SOURCE
+> Task :core:database:copyDebugJniLibsProjectOnly
+> Task :core:designsystem:copyDebugJniLibsProjectOnly
+> Task :core:download:mergeDebugJniLibFolders
+> Task :core:download:mergeDebugNativeLibs NO-SOURCE
+> Task :core:network:mergeDebugJniLibFolders
+> Task :core:download:copyDebugJniLibsProjectOnly
+> Task :core:network:mergeDebugNativeLibs NO-SOURCE
+> Task :core:network:copyDebugJniLibsProjectOnly
+> Task :core:player:mergeDebugJniLibFolders
+> Task :core:player:mergeDebugNativeLibs NO-SOURCE
+> Task :core:ui:mergeDebugJniLibFolders
+> Task :core:player:copyDebugJniLibsProjectOnly
+> Task :core:ui:mergeDebugNativeLibs NO-SOURCE
+> Task :core:ui:copyDebugJniLibsProjectOnly
+> Task :feature:downloads:mergeDebugJniLibFolders
+> Task :core:data:transformDebugClassesWithAsm FROM-CACHE
+> Task :feature:downloads:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:home:mergeDebugJniLibFolders
+> Task :core:data:bundleLibRuntimeToJarDebug
+> Task :core:data:bundleLibCompileToJarDebug
+> Task :core:data:bundleLibRuntimeToDirDebug
+> Task :feature:home:kspDebugKotlin FROM-CACHE
+> Task :feature:downloads:kspDebugKotlin FROM-CACHE
+> Task :feature:library:kspDebugKotlin FROM-CACHE
+> Task :feature:home:compileDebugKotlin FROM-CACHE
+> Task :feature:downloads:compileDebugKotlin FROM-CACHE
+> Task :feature:library:compileDebugKotlin FROM-CACHE
+> Task :feature:downloads:compileDebugJavaWithJavac FROM-CACHE
+> Task :feature:home:compileDebugJavaWithJavac FROM-CACHE
+> Task :feature:library:compileDebugJavaWithJavac FROM-CACHE
+> Task :feature:downloads:transformDebugClassesWithAsm FROM-CACHE
+> Task :feature:home:transformDebugClassesWithAsm FROM-CACHE
+> Task :feature:library:transformDebugClassesWithAsm FROM-CACHE
+> Task :feature:home:bundleLibCompileToJarDebug
+> Task :feature:downloads:bundleLibCompileToJarDebug
+> Task :feature:library:bundleLibCompileToJarDebug
+> Task :feature:search:kspDebugKotlin FROM-CACHE
+> Task :feature:profile:kspDebugKotlin FROM-CACHE
+> Task :feature:settings:kspDebugKotlin FROM-CACHE
+> Task :feature:search:compileDebugKotlin FROM-CACHE
+> Task :feature:settings:compileDebugKotlin FROM-CACHE
+> Task :feature:search:compileDebugJavaWithJavac FROM-CACHE
+> Task :feature:profile:compileDebugKotlin FROM-CACHE
+> Task :feature:search:transformDebugClassesWithAsm FROM-CACHE
+> Task :feature:settings:compileDebugJavaWithJavac FROM-CACHE
+> Task :feature:search:bundleLibCompileToJarDebug
+> Task :feature:profile:compileDebugJavaWithJavac FROM-CACHE
+> Task :feature:subscriptions:kspDebugKotlin FROM-CACHE
+> Task :feature:settings:transformDebugClassesWithAsm FROM-CACHE
+> Task :feature:profile:transformDebugClassesWithAsm FROM-CACHE
+> Task :feature:settings:bundleLibCompileToJarDebug
+> Task :feature:profile:bundleLibCompileToJarDebug
+> Task :feature:home:bundleLibRuntimeToJarDebug
+> Task :feature:watch:kspDebugKotlin FROM-CACHE
+> Task :feature:search:bundleLibRuntimeToJarDebug
+> Task :feature:subscriptions:compileDebugKotlin FROM-CACHE
+> Task :feature:library:bundleLibRuntimeToJarDebug
+> Task :feature:downloads:bundleLibRuntimeToJarDebug
+> Task :feature:watch:compileDebugKotlin FROM-CACHE
+> Task :feature:settings:bundleLibRuntimeToJarDebug
+> Task :feature:subscriptions:compileDebugJavaWithJavac FROM-CACHE
+> Task :feature:watch:compileDebugJavaWithJavac FROM-CACHE
+> Task :app:mergeExtDexDebug FROM-CACHE
+> Task :feature:profile:bundleLibRuntimeToJarDebug
+> Task :feature:home:processDebugJavaRes
+> Task :feature:search:processDebugJavaRes
+> Task :feature:home:createFullJarDebug
+> Task :feature:subscriptions:transformDebugClassesWithAsm FROM-CACHE
+> Task :feature:search:createFullJarDebug
+> Task :feature:watch:transformDebugClassesWithAsm FROM-CACHE
+> Task :feature:subscriptions:bundleLibCompileToJarDebug
+> Task :feature:watch:bundleLibRuntimeToJarDebug
+> Task :feature:watch:bundleLibCompileToJarDebug
+> Task :feature:subscriptions:bundleLibRuntimeToJarDebug
+> Task :feature:watch:processDebugJavaRes
+> Task :feature:watch:createFullJarDebug
+> Task :feature:library:processDebugJavaRes
+> Task :feature:settings:processDebugJavaRes
+> Task :feature:downloads:processDebugJavaRes
+> Task :feature:settings:createFullJarDebug
+> Task :feature:downloads:createFullJarDebug
+> Task :feature:library:createFullJarDebug
+> Task :feature:subscriptions:processDebugJavaRes
+> Task :feature:profile:processDebugJavaRes
+> Task :feature:subscriptions:createFullJarDebug
+> Task :feature:profile:createFullJarDebug
+> Task :core:data:createFullJarDebug
+> Task :app:kspDebugKotlin FROM-CACHE
+> Task :feature:home:bundleLibRuntimeToDirDebug
+> Task :feature:watch:bundleLibRuntimeToDirDebug
+> Task :feature:search:bundleLibRuntimeToDirDebug
+> Task :feature:downloads:bundleLibRuntimeToDirDebug
+> Task :feature:settings:bundleLibRuntimeToDirDebug
+> Task :app:compileDebugKotlin FROM-CACHE
+> Task :feature:library:bundleLibRuntimeToDirDebug
+> Task :feature:profile:bundleLibRuntimeToDirDebug
+> Task :feature:subscriptions:bundleLibRuntimeToDirDebug
+> Task :feature:downloads:copyDebugJniLibsProjectOnly
+> Task :feature:home:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:home:copyDebugJniLibsProjectOnly
+> Task :feature:library:mergeDebugJniLibFolders
+> Task :app:compileDebugJavaWithJavac FROM-CACHE
+> Task :feature:library:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:profile:mergeDebugJniLibFolders
+> Task :feature:profile:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:library:copyDebugJniLibsProjectOnly
+> Task :app:mergeLibDexDebug FROM-CACHE
+> Task :feature:search:mergeDebugJniLibFolders
+> Task :feature:search:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:search:copyDebugJniLibsProjectOnly
+> Task :feature:profile:copyDebugJniLibsProjectOnly
+> Task :feature:settings:mergeDebugJniLibFolders
+> Task :feature:settings:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:subscriptions:mergeDebugJniLibFolders
+> Task :feature:subscriptions:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:settings:copyDebugJniLibsProjectOnly
+> Task :feature:watch:mergeDebugJniLibFolders
+> Task :feature:subscriptions:copyDebugJniLibsProjectOnly
+> Task :feature:watch:mergeDebugNativeLibs NO-SOURCE
+> Task :app:hiltAggregateDepsDebug FROM-CACHE
+> Task :app:writeDebugAppMetadata
+> Task :feature:watch:copyDebugJniLibsProjectOnly
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeDebugNativeLibs
+> Task :app:hiltJavaCompileDebug FROM-CACHE
+> Task :app:transformDebugClassesWithAsm FROM-CACHE
+> Task :app:dexBuilderDebug FROM-CACHE
+> Task :app:processDebugJavaRes
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so. Run with --info option to learn more.
+
+> Task :app:mergeProjectDexDebug FROM-CACHE
+> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :app:validateSigningDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:assembleDebug
+> Task :app:createDebugApkListingFileRedirect
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798609502949.json
+
+BUILD SUCCESSFUL in 24s
+423 actionable tasks: 177 executed, 246 from cache
+Configuration cache entry stored.
