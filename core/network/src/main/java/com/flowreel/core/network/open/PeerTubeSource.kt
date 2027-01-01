@@ -67,14 +67,17 @@ internal class PeerTubeSource(private val http: OpenHttp) {
     fun video(host: String, uuid: String): VideoDto =
         PeerTubeMapper.video(detail(host, uuid), host) ?: throw OpenContentException(404, "This video is not available (it may be a live stream or age-restricted).")
 
-    /** A plain mp4 near 720p if the server has one (it can seek and be cached), otherwise the HLS playlist. */
+    /**
+     * The HLS playlist when the server has one (adaptive: the player can switch between its qualities, which is what the quality menu
+     * does), otherwise a plain mp4 near 720p (one quality, but it can seek and be cached).
+     */
     fun playback(host: String, uuid: String): PlaybackSourceDto {
         val d = detail(host, uuid)
+        val hls = d.arr("streamingPlaylists")?.mapNotNull { it as? JsonObject }?.firstOrNull { it.str("playlistUrl") != null }
+        if (hls != null) return PlaybackSourceDto(streamUrl = hls.str("playlistUrl").orEmpty(), mimeType = "application/x-mpegURL", availableQualities = emptyList())
         val files = d.arr("files")?.mapNotNull { it as? JsonObject }.orEmpty().filter { it.str("fileUrl") != null }
         val best = files.minByOrNull { abs((it.obj("resolution")?.int("id") ?: 0) - 720) }
         if (best != null) return PlaybackSourceDto(streamUrl = best.str("fileUrl").orEmpty(), mimeType = "video/mp4", availableQualities = emptyList())
-        val hls = d.arr("streamingPlaylists")?.mapNotNull { it as? JsonObject }?.firstOrNull { it.str("playlistUrl") != null }
-        if (hls != null) return PlaybackSourceDto(streamUrl = hls.str("playlistUrl").orEmpty(), mimeType = "application/x-mpegURL", availableQualities = emptyList())
         throw OpenContentException(404, "This video has no stream the app can play.")
     }
 

@@ -51,4 +51,9 @@ interface PlaybackManager {
 
     /** App-lifetime only — never call this from a screen's ViewModel.onCleared(). */
     fun release()
+
+    /**
+     * Caps the video resolution (adaptive streams only; a single-quality file has nothing to choose). `null` removes the cap: Auto.
+     */
+    fun setMaxVideoHeight(height: Int?)
 }

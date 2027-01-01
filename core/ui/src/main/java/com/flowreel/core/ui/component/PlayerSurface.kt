@@ -2,17 +2,28 @@ package com.flowreel.core.ui.component
 
 import android.view.View
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.FullscreenExit
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,6 +36,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.Player
 import androidx.media3.ui.PlayerView
+
+/** One row of the player's quality menu. [maxHeight] is the video height to cap at, or null for Auto. */
+data class QualityChoice(val label: String, val maxHeight: Int?, val selected: Boolean)
 
 /**
  * Section 8/12/16 — the ONLY place a `PlayerView` is created. It attaches to
@@ -50,6 +64,9 @@ import androidx.media3.ui.PlayerView
  * playback, position and seek state are untouched by entering or leaving it. The button is our own rather
  * than Media3's built-in one so that its icon always matches the real state, even though the view is
  * recreated when the layout changes.
+ *
+ * **Quality.** When [qualityChoices] is not empty (the stream really offers several), a button showing the current
+ * choice sits next to the fullscreen button and opens a menu; picking a row calls [onQualitySelected] with its height cap.
  */
 @Composable
 fun PlayerSurface(
@@ -58,8 +75,11 @@ fun PlayerSurface(
     lockAspectRatio: Boolean = true,
     isFullscreen: Boolean = false,
     onToggleFullscreen: (() -> Unit)? = null,
+    qualityChoices: List<QualityChoice> = emptyList(),
+    onQualitySelected: ((Int?) -> Unit)? = null,
 ) {
     var controllerVisible by remember { mutableStateOf(true) }
+    var qualityMenuOpen by remember { mutableStateOf(false) }
     Box(modifier = if (lockAspectRatio) modifier.fillMaxWidth().aspectRatio(16f / 9f) else modifier) {
         AndroidView(
             modifier = Modifier.fillMaxSize(),
@@ -75,19 +95,49 @@ fun PlayerSurface(
             },
             update = { view -> view.player = player },
         )
-        if (onToggleFullscreen != null && controllerVisible) {
-            IconButton(
-                onClick = onToggleFullscreen,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(8.dp)
-                    .background(Color.Black.copy(alpha = 0.45f), CircleShape),
+        val showQuality = qualityChoices.isNotEmpty() && onQualitySelected != null
+        if (controllerVisible && (onToggleFullscreen != null || showQuality)) {
+            Row(
+                modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(
-                    imageVector = if (isFullscreen) Icons.Filled.FullscreenExit else Icons.Filled.Fullscreen,
-                    contentDescription = if (isFullscreen) "Exit full screen" else "Enter full screen",
-                    tint = Color.White,
-                )
+                if (showQuality) {
+                    Box {
+                        TextButton(
+                            onClick = { qualityMenuOpen = true },
+                            modifier = Modifier.background(Color.Black.copy(alpha = 0.45f), CircleShape),
+                        ) {
+                            Icon(Icons.Filled.Settings, contentDescription = "Video quality", tint = Color.White, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(text = qualityChoices.firstOrNull { it.selected }?.label ?: "Auto", color = Color.White)
+                        }
+                        DropdownMenu(expanded = qualityMenuOpen, onDismissRequest = { qualityMenuOpen = false }) {
+                            qualityChoices.forEach { choice ->
+                                DropdownMenuItem(
+                                    text = { Text(choice.label) },
+                                    leadingIcon = { if (choice.selected) Icon(Icons.Filled.Check, contentDescription = "Selected") },
+                                    onClick = {
+                                        qualityMenuOpen = false
+                                        onQualitySelected?.invoke(choice.maxHeight)
+                                    },
+                                )
+                            }
+                        }
+                    }
+                }
+                if (onToggleFullscreen != null) {
+                    IconButton(
+                        onClick = onToggleFullscreen,
+                        modifier = Modifier.background(Color.Black.copy(alpha = 0.45f), CircleShape),
+                    ) {
+                        Icon(
+                            imageVector = if (isFullscreen) Icons.Filled.FullscreenExit else Icons.Filled.Fullscreen,
+                            contentDescription = if (isFullscreen) "Exit full screen" else "Enter full screen",
+                            tint = Color.White,
+                        )
+                    }
+                }
             }
         }
     }

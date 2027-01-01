@@ -1,5 +1,8 @@
 package com.flowreel.core.player
 
+import androidx.media3.common.C
+import androidx.media3.common.TrackSelectionParameters
+import androidx.media3.common.Tracks
 import com.flowreel.core.common.logging.AppLogger
 import android.content.ComponentName
 import android.content.Context
@@ -131,6 +134,24 @@ class MediaControllerPlaybackManager @Inject constructor(
                 managerScope.launch { _events.emit(PlayerEvent.PlaybackError(domainError)) }
             }
 
+            override fun onTracksChanged(tracks: Tracks) {
+                val heights = ArrayList<Int>()
+                for (group in tracks.groups) {
+                    if (group.type != C.TRACK_TYPE_VIDEO) continue
+                    for (i in 0 until group.length) {
+                        if (!group.isTrackSupported(i)) continue
+                        val height = group.getTrackFormat(i).height
+                        if (height > 0) heights.add(height)
+                    }
+                }
+                _state.update { it.copy(availableVideoHeights = heights.distinct().sorted()) }
+            }
+
+            override fun onTrackSelectionParametersChanged(parameters: TrackSelectionParameters) {
+                val cap = parameters.maxVideoHeight
+                _state.update { it.copy(maxVideoHeight = if (cap == Int.MAX_VALUE) null else cap) }
+            }
+
             override fun onVolumeChanged(volume: Float) {
                 _state.update { it.copy(volume = volume) }
             }
@@ -138,7 +159,7 @@ class MediaControllerPlaybackManager @Inject constructor(
     }
 
     override fun prepare(source: PlaybackSource, playWhenReady: Boolean) {
-        _state.update { it.copy(currentMediaId = source.videoId, error = null, playerState = PlayerState.BUFFERING) }
+        _state.update { it.copy(currentMediaId = source.videoId, error = null, playerState = PlayerState.BUFFERING, availableVideoHeights = emptyList()) }
         withController { controller ->
             controller.setMediaItem(source.toMediaItem())
             controller.playWhenReady = playWhenReady
@@ -193,6 +214,12 @@ class MediaControllerPlaybackManager @Inject constructor(
         withController { it.shuffleModeEnabled = enabled }
         _state.update { it.copy(shuffleEnabled = enabled) }
     }
+    override fun setMaxVideoHeight(height: Int?) = withController { controller ->
+        val builder = controller.trackSelectionParameters.buildUpon()
+        if (height == null) builder.clearVideoSizeConstraints() else builder.setMaxVideoSize(Int.MAX_VALUE, height)
+        controller.trackSelectionParameters = builder.build()
+    }
+
 
     override fun stop() {
         stopPositionTicker()
