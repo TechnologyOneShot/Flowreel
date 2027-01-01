@@ -1,7 +1,7 @@
-# Flowreel build, run 52689019609
+# Flowreel build, run 53164010858
 - unpack job: **success**
 - build job: **success**
-- page: https://github.com/TechnologyOneShot/Flowreel/actions/runs/52689019609
+- page: https://github.com/TechnologyOneShot/Flowreel/actions/runs/53164010858
 
 ## Unit-test summary
 | Module | Class | Tests | Passed | Failed | Skipped |
@@ -19,6 +19,7 @@
 | core/download | com.flowreel.core.download.FilenameSanitizerTest | 6 | 6 | 0 | 0 |
 | core/player | com.flowreel.core.player.PlaybackErrorMappingTest | 5 | 5 | 0 | 0 |
 | core/player | com.flowreel.core.player.PlayerMappersTest | 5 | 5 | 0 | 0 |
+| core/player | com.flowreel.core.player.QualityMenuTest | 8 | 8 | 0 | 0 |
 | core/player | com.flowreel.core.player.pip.PipSupportTest | 12 | 12 | 0 | 0 |
 | core/ui | com.flowreel.core.ui.util.FormattersTest | 6 | 6 | 0 | 0 |
 | core/ui | com.flowreel.core.ui.util.SpokenFormatTest | 6 | 6 | 0 | 0 |
@@ -29,5 +30,5 @@
 | feature/watch | com.flowreel.feature.watch.PlaybackStartTest | 3 | 3 | 0 | 0 |
 | feature/watch | com.flowreel.feature.watch.VideoLoadControllerTest | 9 | 9 | 0 | 0 |
 
-**Total: 143 tests, 143 passed, 0 failed, 0 skipped**
-RESULT: PASS - 143 tests passed
+**Total: 151 tests, 151 passed, 0 failed, 0 skipped**
+RESULT: PASS - 151 tests passed
