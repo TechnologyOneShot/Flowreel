@@ -42,7 +42,7 @@ junit = "4.13.2"
 androidxTestExtJunit = "1.2.1"
 espresso = "3.6.1"
 truth = "1.4.4"
-turbine = "1.2.0"
+turbine = "1.2.1"
 mockk = "1.13.13"
 leakcanary = "2.14"
 
