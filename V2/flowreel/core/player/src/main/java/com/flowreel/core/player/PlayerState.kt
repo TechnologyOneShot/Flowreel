@@ -30,4 +30,8 @@ data class PlaybackState(
     val repeatMode: RepeatMode = RepeatMode.OFF,
     val shuffleEnabled: Boolean = false,
     val error: DomainError? = null,
+    /** The video heights the current stream really offers (empty until the player knows). Drives the quality menu. */
+    val availableVideoHeights: List<Int> = emptyList(),
+    /** The height cap the user chose, or null for Auto. */
+    val maxVideoHeight: Int? = null,
 )

@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.flowreel.core.designsystem.theme.Spacing
@@ -96,7 +97,7 @@ fun VideoCard(
                 .padding(top = Spacing.spacing8),
             verticalAlignment = Alignment.Top,
         ) {
-            CreatorAvatar(imageUrl = video.creatorAvatarUrl, contentDescription = null)
+            CreatorAvatar(imageUrl = video.creatorAvatarUrl, contentDescription = null, name = video.creatorName)
 
             Column(
                 modifier = Modifier
@@ -106,6 +107,7 @@ fun VideoCard(
                 Text(
                     text = video.title,
                     style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )

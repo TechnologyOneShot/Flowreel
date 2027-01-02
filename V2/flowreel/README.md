@@ -76,6 +76,7 @@ Things a reader might assume exist and don't — stated here so nothing is a sur
 * **CI can produce the missing evidence:** pushed to GitHub, `.github/workflows/ci.yml` builds the debug APK and uploads it,
   runs the tests, lint and R8, and runs an emulator smoke test that uploads screenshots and logs. **That workflow has never run.**
 * **Open content (new):** with no backend configured the app reads real videos from PeerTube and the Internet Archive, read-only (BACKEND.md section 0). It was written but **never run**; neither service could be reached from the build sandbox.
+* **Quality option (new):** a quality menu on the player for streams that offer several qualities (PeerTube's adaptive streams); never run on a device.
 * **Not verified at all:** playback of any video in the app (bundled or online), the player service, every on-device
   behaviour, the online sample URLs, lint, R8, CI. See the report's §7.
 

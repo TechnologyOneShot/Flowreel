@@ -41,4 +41,8 @@ object NetworkConfigModule {
     @Provides
     @Named("openContent")
     fun provideOpenContent(): Boolean = BuildConfig.OPEN_CONTENT
+
+    @Provides
+    @Named("openContentLanguage")
+    fun provideOpenContentLanguage(): String = BuildConfig.OPEN_CONTENT_LANGUAGE
 }

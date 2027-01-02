@@ -4,6 +4,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material3.Button
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import com.flowreel.core.player.QualityMenu
 import com.flowreel.core.ui.component.FullscreenSystemBarsEffect
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -81,6 +82,7 @@ import com.flowreel.core.ui.component.CommentItem
 import com.flowreel.core.ui.component.CreatorAvatar
 import com.flowreel.core.ui.component.ErrorState
 import com.flowreel.core.ui.component.PlayerSurface
+import com.flowreel.core.ui.component.QualityChoice
 import com.flowreel.core.ui.component.SubscribeButton
 import com.flowreel.core.ui.component.VideoCard
 import com.flowreel.core.ui.util.formatMetadata
@@ -100,6 +102,11 @@ fun WatchScreen(
     val player by viewModel.player.collectAsState()
     val isInPipMode by viewModel.isInPipMode.collectAsState()
     val isFullscreen by viewModel.isFullscreen.collectAsState()
+
+    // The quality menu offers what the stream really has (a single-quality file gets no menu).
+    val qualityOptions = remember(playbackState.availableVideoHeights) { QualityMenu.options(playbackState.availableVideoHeights) }
+    val selectedHeight = QualityMenu.selectedHeight(qualityOptions, playbackState.maxVideoHeight)
+    val qualityChoices = qualityOptions.map { QualityChoice(it.label, it.maxHeight, it.maxHeight == selectedHeight) }
 
     // Section 12 — in fullscreen, Back leaves fullscreen first; it only navigates once fullscreen is off.
     BackHandler(enabled = isFullscreen) { viewModel.exitFullscreen() }
@@ -173,6 +180,8 @@ fun WatchScreen(
                             lockAspectRatio = false,
                             isFullscreen = true,
                             onToggleFullscreen = viewModel::exitFullscreen,
+                            qualityChoices = qualityChoices,
+                            onQualitySelected = viewModel::setMaxVideoHeight,
                         )
                     }
                     if (playbackState.playerState == PlayerState.ERROR) {
@@ -187,6 +196,8 @@ fun WatchScreen(
                     onBackClick = onBackClick,
                     onRetryPlayback = viewModel::retryPlayback,
                     onEnterFullscreen = viewModel::enterFullscreen,
+                    qualityChoices = qualityChoices,
+                    onQualitySelected = viewModel::setMaxVideoHeight,
                     // Section 32 — signed out, a tap on Like goes to sign-in rather than doing nothing.
                     onToggleLike = { if (isSignedIn) viewModel.toggleLike() else onSignInClick() },
                     onToggleWatchLater = viewModel::toggleWatchLater,
@@ -264,6 +275,8 @@ private fun WatchContent(
     onBackClick: () -> Unit,
     onRetryPlayback: () -> Unit,
     onEnterFullscreen: () -> Unit,
+    qualityChoices: List<QualityChoice>,
+    onQualitySelected: (Int?) -> Unit,
     onToggleLike: () -> Unit,
     onToggleWatchLater: () -> Unit,
     onSaveRelatedToWatchLater: (String) -> Unit,
@@ -317,7 +330,7 @@ private fun WatchContent(
                         }
                     }
                 } else {
-                    PlayerSurface(player = player, onToggleFullscreen = onEnterFullscreen)
+                    PlayerSurface(player = player, onToggleFullscreen = onEnterFullscreen, qualityChoices = qualityChoices, onQualitySelected = onQualitySelected)
                     // Media3's PlayerView controller already supplies
                     // play/pause, seek, and a progress bar (Section 8) — see
                     // PlayerSurface's doc comment. Buffering isn't part of

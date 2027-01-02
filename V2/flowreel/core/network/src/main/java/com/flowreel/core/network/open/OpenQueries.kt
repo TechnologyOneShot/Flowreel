@@ -10,16 +10,18 @@ internal object OpenQueries {
      * What may be shown from the Internet Archive: videos, that are either under a Creative Commons licence or in one of the
      * public-domain collections, and that are not lending-library items (which cannot be streamed). Then the user's words and the category.
      */
-    fun archive(text: String?, category: String?, creator: String? = null): String {
+    fun archive(text: String?, category: String?, creator: String? = null, languageClause: String? = null, popularOnly: Boolean = false): String {
         val parts = ArrayList<String>()
         parts += "mediatype:movies"
         parts += "(licenseurl:[* TO *] OR collection:(prelinger OR feature_films OR silent_films OR classic_tv OR classic_cartoons))"
         parts += "-access-restricted-item:true"
         val words = clean(text)
-        if (words.isNotEmpty()) parts += "($words)"
+        if (words.isNotEmpty()) parts += "(title:($words) OR subject:($words) OR description:($words) OR creator:($words))"   // not the whole text: that finds noise
         val name = clean(creator)
         if (name.isNotEmpty()) parts += "creator:(\"$name\")"
         OpenCategories.archiveSubjects(category)?.let { parts += it }
+        languageClause?.let { parts += it }
+        if (popularOnly) parts += "downloads:[20 TO *]"   // a feed of items nobody has ever opened is mostly junk
         return parts.joinToString(" AND ")
     }
 

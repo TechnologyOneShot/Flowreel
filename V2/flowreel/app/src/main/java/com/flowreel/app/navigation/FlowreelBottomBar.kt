@@ -6,6 +6,11 @@ import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Subscriptions
 import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.material.icons.outlined.AccountCircle
+import androidx.compose.material.icons.outlined.Explore
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Subscriptions
+import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -22,14 +27,15 @@ private data class BottomNavItem(
     val destination: FlowreelDestination,
     val label: String,
     val icon: ImageVector,
+    val unselectedIcon: ImageVector,
 )
 
 private val bottomNavItems = listOf(
-    BottomNavItem(FlowreelDestination.Home, "Home", Icons.Filled.Home),
-    BottomNavItem(FlowreelDestination.Explore, "Explore", Icons.Filled.Explore),
-    BottomNavItem(FlowreelDestination.Subscriptions, "Following", Icons.Filled.Subscriptions),
-    BottomNavItem(FlowreelDestination.Library, "Library", Icons.Filled.VideoLibrary),
-    BottomNavItem(FlowreelDestination.Profile, "Profile", Icons.Filled.AccountCircle),
+    BottomNavItem(FlowreelDestination.Home, "Home", Icons.Filled.Home, Icons.Outlined.Home),
+    BottomNavItem(FlowreelDestination.Explore, "Explore", Icons.Filled.Explore, Icons.Outlined.Explore),
+    BottomNavItem(FlowreelDestination.Subscriptions, "Following", Icons.Filled.Subscriptions, Icons.Outlined.Subscriptions),
+    BottomNavItem(FlowreelDestination.Library, "Library", Icons.Filled.VideoLibrary, Icons.Outlined.VideoLibrary),
+    BottomNavItem(FlowreelDestination.Profile, "Profile", Icons.Filled.AccountCircle, Icons.Outlined.AccountCircle),
 )
 
 /**
@@ -55,7 +61,7 @@ fun FlowreelBottomBar(navController: NavHostController) {
                         restoreState = true
                     }
                 },
-                icon = { Icon(item.icon, contentDescription = item.label) },
+                icon = { Icon(if (selected) item.icon else item.unselectedIcon, contentDescription = item.label) },
                 label = { Text(item.label) },
             )
         }

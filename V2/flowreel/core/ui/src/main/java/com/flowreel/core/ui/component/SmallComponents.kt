@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import kotlin.math.abs
 
 @Composable
 fun CreatorAvatar(
@@ -28,18 +29,34 @@ fun CreatorAvatar(
     contentDescription: String?,
     modifier: Modifier = Modifier,
     size: Dp = 40.dp,
+    name: String = "",
 ) {
     // No avatar (a brand-new creator, or demo data): a neutral person-in-a-circle rather than an
     // empty gap — and rather than asking Coil to load "" and logging an error for every row.
     if (imageUrl.isBlank()) {
+        val initial = name.trim().firstOrNull { it.isLetterOrDigit() }?.uppercaseChar()?.toString()
+        // With a name: its first letter on a colour that depends on the name (so a feed is not a column of identical circles).
+        val palette = MaterialTheme.colorScheme
+        val container = when (abs(name.hashCode()) % 3) {
+            0 -> palette.primaryContainer
+            1 -> palette.secondaryContainer
+            else -> palette.tertiaryContainer
+        }
+        val onContainer = when (abs(name.hashCode()) % 3) {
+            0 -> palette.onPrimaryContainer
+            1 -> palette.onSecondaryContainer
+            else -> palette.onTertiaryContainer
+        }
         Box(
             modifier = modifier
                 .size(size)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.secondaryContainer),
+                .background(if (initial != null) container else MaterialTheme.colorScheme.secondaryContainer),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(
+            if (initial != null) {
+                Text(text = initial, style = MaterialTheme.typography.titleMedium, color = onContainer)
+            } else Icon(
                 imageVector = Icons.Filled.Person,
                 contentDescription = contentDescription,
                 tint = MaterialTheme.colorScheme.onSecondaryContainer,

@@ -153,12 +153,47 @@ class OpenSupportTest {
 
     @Test
     fun `a missing or damaged token means the first page`() {
-        for (t in listOf(null, "", "garbage", "1,2,3", "a,b,c,d", "1,2,3,4,5")) assertThat(OpenToken.parse(t)).isEqualTo(OpenToken.FIRST)
+        for (t in listOf(null, "", "garbage", "1,2,3", "a,b,c,d", "1,2,3,4,x", "1,2,3,4,5,6")) assertThat(OpenToken.parse(t)).isEqualTo(OpenToken.FIRST)
     }
 
     @Test
     fun `a token with silly numbers is clamped`() {
         assertThat(OpenToken.parse("-5,0,0,0")).isEqualTo(OpenToken(0, 1, false, false))
+    }
+
+    @Test
+    fun `the page token carries its variant, and an old four-part token still reads as variant zero`() {
+        assertThat(OpenToken.parse(OpenToken(12, 3, false, false, variant = 4).encode()).variant).isEqualTo(4)
+        assertThat(OpenToken.parse("12,3,0,0")).isEqualTo(OpenToken(12, 3, false, false, 0))
+        assertThat(OpenToken.parse("0,1,0,0,7").variant).isEqualTo(2)     // wrapped into range
+        assertThat(OpenToken.fresh(variant = -1, ptStart = -5, iaPage = 0)).isEqualTo(OpenToken(0, 1, false, false, 4))
+    }
+
+    @Test
+    fun `no creator may fill more than the allowed share of a page`() {
+        val items = listOf("a1", "a2", "b1", "a3", "b2", "a4")
+        assertThat(OpenMerge.limitPerKey(items, 2) { it.take(1) }).containsExactly("a1", "a2", "b1", "b2").inOrder()
+        assertThat(OpenMerge.limitPerKey(emptyList<String>(), 2) { it }).isEmpty()
+    }
+
+    @Test
+    fun `the language setting becomes PeerTube codes and an archive clause`() {
+        assertThat(OpenLanguage.normalize("Hindi")).isEqualTo("hi")
+        assertThat(OpenLanguage.normalize(" EN ")).isEqualTo("en")
+        assertThat(OpenLanguage.normalize("klingon")).isEqualTo("any")
+        assertThat(OpenLanguage.normalize(null)).isEqualTo("any")
+        assertThat(OpenLanguage.peerTubeCodes("hi")).containsExactly("hi")
+        assertThat(OpenLanguage.peerTubeCodes("any")).isEmpty()
+        assertThat(OpenLanguage.archiveClause("hi")).contains("Hindi")
+        assertThat(OpenLanguage.archiveClause("en")).contains("English")
+        assertThat(OpenLanguage.archiveClause("any")).isNull()
+    }
+
+    @Test
+    fun `every feed variant has its own sort`() {
+        val all = (0 until OpenToken.VARIANTS).map { OpenSorts.peerTube(it) }
+        assertThat(all.toSet().size).isEqualTo(OpenToken.VARIANTS)          // five different lists, not one
+        assertThat(OpenSorts.peerTube(-1)).isEqualTo(OpenSorts.peerTube(4))
     }
 
     @Test

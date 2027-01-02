@@ -83,6 +83,9 @@ class WatchViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<WatchUiState>(WatchUiState.Loading)
     val uiState: StateFlow<WatchUiState> = _uiState.asStateFlow()
 
+    /** The quality menu's choice: cap the video height, or null for Auto. */
+    fun setMaxVideoHeight(height: Int?) = playbackManager.setMaxVideoHeight(height)
+
     // ---- Fullscreen (Section 12) ----
     // Held here, not in the UI, so it survives rotation. Entering or leaving it never touches the player.
     private val fullscreen = FullscreenModel()

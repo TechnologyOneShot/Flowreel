@@ -150,7 +150,7 @@ Disclosed rather than omitted:
 | Corrected project ZIP | **Provided** — `flowreel-phase7d.zip` (no `__pycache__`, `*.pyc` or `.venv`) |
 | Debug APK | **NOT PROVIDED — not built** |
 | Updated verification report | This file (the Phase 7C report is kept as `verification/PHASE_7C_REPORT.md`) |
-| List of every modified file | `verification/phase7d_changed_files.txt` (85 files: 36 added, 49 modified) and the full diff `verification/phase7d.patch` |
+| List of every modified file | `verification/phase7d_changed_files.txt` (90 files: 38 added, 52 modified) and the full diff `verification/phase7d.patch` |
 | Bugs fixed / remaining issues | §2 / §5 |
 | Unit-test results with exact counts | §3, `verification/TEST_STATUS.md`, `verification/phase7d_logs/` |
 | Gradle build logs | **NOT PROVIDED — no build ran** |
@@ -194,6 +194,21 @@ compiler showed 17 new messages, all type-inference knock-ons of unresolved libr
 mapper tests (`OpenMappersTest`) exist but run only in CI. No PeerTube server, Sepia Search or Internet Archive was ever called from here (the
 sandbox cannot reach them), so server names, parameters and the archive query syntax are from documentation and memory and may need fixing on a
 device. Which listing servers answer, and how fast, is unknown.
+
+## 7c. Quality option (added at the user's request)
+
+**What was built:** a quality button next to the fullscreen button on the player (normal and fullscreen layouts), opening a menu of
+**Auto plus the heights the stream really offers** (for example 1080p, 720p, 480p), tallest first. The menu is built from the tracks the player
+reports (`onTracksChanged`), never from a fixed list, and picking a row caps the video height with Media3's track-selection parameters. A stream
+with a single quality (a plain mp4, and every Internet Archive item) has nothing to choose, so **no menu is shown** rather than a menu that does
+nothing. For PeerTube the app now prefers the server's adaptive HLS stream (the only kind whose qualities can be switched), and falls back to an mp4.
+
+**Verified (executed here):** the menu logic (`QualityMenu`: 8 JVM tests). Every Media3 name the quality code uses was checked against Media3's own
+source at the pinned version (1.10.1): `Tracks.Group`, `TrackSelectionParameters`, `Player` (`verify_apis.py`, EXACT strength). The whole-project
+compile showed 3 new messages, all knock-ons of unresolved library types.
+
+**NOT verified:** that the button appears, that a PeerTube HLS stream plays or that capping the height really changes the picture — none of it
+was compiled with Media3 or run. The switch applies to the current video; a chosen cap stays for the next one.
 
 ## 8. Second verification pass (the delivered ZIP, extracted fresh)
 

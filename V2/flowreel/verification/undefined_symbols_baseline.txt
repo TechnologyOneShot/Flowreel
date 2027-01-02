@@ -3,6 +3,7 @@
 # (Android, Compose, Navigation, Paging, WorkManager, Media3, Room, OkHttp, serialization, Truth).
 # A name NOT on this list is a candidate missing definition. Regenerate only after reviewing the diff.
 # Phase 7D additions, each reviewed at its use site and found to be an external-library member: baseContext = android.content.ContextWrapper.getBaseContext; body = mockwebserver3.MockResponse.Builder.body; headersDelay = mockwebserver3.MockResponse.Builder.headersDelay; hide = androidx.core.view.WindowInsetsControllerCompat.hide; onPauseOrDispose = androidx.lifecycle.compose.LifecycleResumePauseEffectScope.onPauseOrDispose; setControllerVisibilityListener = androidx.media3.ui.PlayerView.setControllerVisibilityListener; show = androidx.core.view.WindowInsetsControllerCompat.show; systemBarsBehavior = androidx.core.view.WindowInsetsControllerCompat.systemBarsBehavior
+# Open content and quality additions, each reviewed at its use site and found to be an external-library member: addQueryParameter = okhttp3.HttpUrl.Builder.addQueryParameter; encodeToString = kotlinx.serialization.json.Json.encodeToString(serializer, value); isString = kotlinx.serialization.json.JsonPrimitive.isString; parseToJsonElement = kotlinx.serialization.json.Json.parseToJsonElement; queryParameter = okhttp3.HttpUrl.queryParameter; queryParameterNames = okhttp3.HttpUrl.queryParameterNames; subList = kotlin.collections.List.subList, on a list whose element type is unresolved here; trackSelectionParameters = androidx.media3.session.MediaController.getTrackSelectionParameters / setTrackSelectionParameters (verified in Media3 1.10.1 Player.java)
 BuildConfig
 Intent
 LoadParams
@@ -15,6 +16,7 @@ addHeader
 addInterceptor
 addListener
 addMigrations
+addQueryParameter
 android
 androidx
 applicationContext
@@ -38,6 +40,7 @@ dagger
 decodeFromString
 dispose
 edit
+encodeToString
 enqueueUniqueWork
 enterPictureInPictureMode
 errorCodeName
@@ -66,6 +69,7 @@ isInstanceOf
 isNull
 isSameInstanceAs
 isStopped
+isString
 isSuccessful
 it
 items
@@ -87,6 +91,7 @@ onDispose
 onPauseOrDispose
 packageManager
 packageName
+parseToJsonElement
 path
 pauseAllPlayersAndStopSelf
 performTokenRequest
@@ -98,6 +103,8 @@ priorResponse
 proceed
 putBoolean
 putExtra
+queryParameter
+queryParameterNames
 read
 registerNetworkCallback
 registerOnSharedPreferenceChangeListener
@@ -122,8 +129,10 @@ setSubtitleConfigurations
 show
 shuffleModeEnabled
 startActivity
+subList
 systemBarsBehavior
 test
+trackSelectionParameters
 type
 unregisterNetworkCallback
 unregisterOnSharedPreferenceChangeListener

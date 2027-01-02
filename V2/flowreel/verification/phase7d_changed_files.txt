@@ -20,7 +20,10 @@ MODIFIED  core/download/src/main/java/com/flowreel/core/download/DownloadWorker.
 MODIFIED  core/network/src/main/java/com/flowreel/core/network/demo/DemoBackendInterceptor.kt
 MODIFIED  core/network/src/main/java/com/flowreel/core/network/di/NetworkModule.kt
 MODIFIED  core/network/src/test/java/com/flowreel/core/network/DemoBackendTest.kt
+MODIFIED  core/player/src/main/java/com/flowreel/core/player/MediaControllerPlaybackManager.kt
+MODIFIED  core/player/src/main/java/com/flowreel/core/player/PlaybackManager.kt
 MODIFIED  core/player/src/main/java/com/flowreel/core/player/PlayerMappers.kt
+MODIFIED  core/player/src/main/java/com/flowreel/core/player/PlayerState.kt
 MODIFIED  core/player/src/main/java/com/flowreel/core/player/pip/PipSupport.kt
 MODIFIED  core/player/src/test/java/com/flowreel/core/player/PlaybackErrorMappingTest.kt
 MODIFIED  core/ui/build.gradle.kts
@@ -72,6 +75,8 @@ ADDED     core/network/src/test/java/com/flowreel/core/network/HttpDemoProbeTest
 ADDED     core/network/src/test/java/com/flowreel/core/network/open/OpenMappersTest.kt
 ADDED     core/network/src/test/java/com/flowreel/core/network/open/OpenQueriesTest.kt
 ADDED     core/network/src/test/java/com/flowreel/core/network/open/OpenSupportTest.kt
+ADDED     core/player/src/main/java/com/flowreel/core/player/QualityMenu.kt
+ADDED     core/player/src/test/java/com/flowreel/core/player/QualityMenuTest.kt
 ADDED     core/player/src/test/java/com/flowreel/core/player/pip/PipSupportTest.kt
 ADDED     core/ui/src/main/java/com/flowreel/core/ui/component/FullscreenSystemBars.kt
 ADDED     feature/downloads/src/test/java/com/flowreel/feature/downloads/DownloadsUiStateEdgeCaseTest.kt
