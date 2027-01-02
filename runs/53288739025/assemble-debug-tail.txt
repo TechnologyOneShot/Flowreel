@@ -1,0 +1,150 @@
+w: file:///home/runner/work/Flowreel/Flowreel/feature/profile/src/main/java/com/flowreel/feature/profile/ProfileScreen.kt:98:72 'val Icons.Filled.PlaylistPlay: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.PlaylistPlay.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/profile/src/main/java/com/flowreel/feature/profile/ProfileViewModel.kt:32:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+- To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/profile/src/main/java/com/flowreel/feature/profile/auth/OidcAuthenticator.kt:52:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/profile/src/main/java/com/flowreel/feature/profile/auth/OidcAuthenticator.kt:53:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+- To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/profile/src/main/java/com/flowreel/feature/profile/auth/OidcAuthenticator.kt:54:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+- To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/profile/src/main/java/com/flowreel/feature/profile/auth/OidcAuthenticator.kt:55:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+- To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+
+> Task :feature:home:compileDebugJavaWithJavac
+> Task :feature:downloads:compileDebugJavaWithJavac
+> Task :feature:downloads:transformDebugClassesWithAsm
+> Task :feature:home:transformDebugClassesWithAsm
+
+> Task :feature:library:compileDebugKotlin
+w: file:///home/runner/work/Flowreel/Flowreel/feature/library/src/main/java/com/flowreel/feature/library/HistoryScreen.kt:59:43 'val Icons.Filled.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowBack.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/library/src/main/java/com/flowreel/feature/library/HistoryScreen.kt:137:24 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/library/src/main/java/com/flowreel/feature/library/HistoryViewModel.kt:26:10 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///home/runner/work/Flowreel/Flowreel/feature/library/src/main/java/com/flowreel/feature/library/LibraryHubScreen.kt:44:46 'val Icons.Filled.PlaylistPlay: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.PlaylistPlay.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/library/src/main/java/com/flowreel/feature/library/PlaylistDetailScreen.kt:82:43 'val Icons.Filled.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowBack.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/library/src/main/java/com/flowreel/feature/library/PlaylistsScreen.kt:52:43 'val Icons.Filled.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowBack.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/library/src/main/java/com/flowreel/feature/library/PlaylistsViewModel.kt:24:10 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///home/runner/work/Flowreel/Flowreel/feature/library/src/main/java/com/flowreel/feature/library/WatchLaterScreen.kt:48:43 'val Icons.Filled.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowBack.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/library/src/main/java/com/flowreel/feature/library/WatchLaterScreen.kt:70:40 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+
+> Task :feature:profile:compileDebugJavaWithJavac
+> Task :feature:home:bundleLibCompileToJarDebug
+> Task :feature:downloads:bundleLibCompileToJarDebug
+> Task :feature:profile:transformDebugClassesWithAsm
+> Task :feature:profile:bundleLibCompileToJarDebug
+> Task :feature:library:compileDebugJavaWithJavac
+> Task :feature:library:transformDebugClassesWithAsm
+> Task :feature:library:bundleLibCompileToJarDebug
+> Task :feature:settings:kspDebugKotlin
+> Task :feature:search:kspDebugKotlin
+> Task :feature:subscriptions:kspDebugKotlin
+> Task :feature:watch:kspDebugKotlin
+
+> Task :feature:search:compileDebugKotlin
+w: file:///home/runner/work/Flowreel/Flowreel/feature/search/src/main/java/com/flowreel/feature/search/SearchScreen.kt:119:31 'val Icons.Filled.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowBack.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/search/src/main/java/com/flowreel/feature/search/SearchViewModel.kt:47:10 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///home/runner/work/Flowreel/Flowreel/feature/search/src/main/java/com/flowreel/feature/search/SearchViewModel.kt:76:10 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+
+> Task :feature:search:compileDebugJavaWithJavac
+> Task :feature:search:transformDebugClassesWithAsm
+> Task :feature:search:bundleLibCompileToJarDebug
+> Task :feature:home:bundleLibRuntimeToJarDebug
+> Task :feature:search:bundleLibRuntimeToJarDebug
+> Task :feature:library:bundleLibRuntimeToJarDebug
+> Task :feature:downloads:bundleLibRuntimeToJarDebug
+> Task :feature:profile:bundleLibRuntimeToJarDebug
+
+> Task :feature:settings:compileDebugKotlin
+w: file:///home/runner/work/Flowreel/Flowreel/feature/settings/src/main/java/com/flowreel/feature/settings/SettingsScreen.kt:83:43 'val Icons.Filled.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowBack.
+
+> Task :feature:subscriptions:compileDebugKotlin
+w: file:///home/runner/work/Flowreel/Flowreel/feature/subscriptions/src/main/java/com/flowreel/feature/subscriptions/CreatorScreen.kt:74:43 'val Icons.Filled.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowBack.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/subscriptions/src/main/java/com/flowreel/feature/subscriptions/SubscriptionsScreen.kt:79:21 'fun TabRow(selectedTabIndex: Int, modifier: Modifier = ..., containerColor: Color = ..., contentColor: Color = ..., indicator: ComposableFunction1<List<TabPosition>, Unit> = ..., divider: ComposableFunction0<Unit> = ..., tabs: ComposableFunction0<Unit>): Unit' is deprecated. Replaced with PrimaryTabRow and SecondaryTabRow.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/subscriptions/src/main/java/com/flowreel/feature/subscriptions/SubscriptionsViewModel.kt:44:10 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///home/runner/work/Flowreel/Flowreel/feature/subscriptions/src/main/java/com/flowreel/feature/subscriptions/SubscriptionsViewModel.kt:60:10 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+
+> Task :feature:settings:compileDebugJavaWithJavac
+> Task :feature:settings:transformDebugClassesWithAsm
+> Task :feature:settings:bundleLibCompileToJarDebug
+> Task :feature:settings:bundleLibRuntimeToJarDebug
+> Task :feature:home:processDebugJavaRes
+> Task :feature:home:createFullJarDebug
+> Task :feature:search:processDebugJavaRes
+> Task :feature:search:createFullJarDebug
+> Task :feature:library:processDebugJavaRes
+> Task :feature:library:createFullJarDebug
+> Task :feature:downloads:processDebugJavaRes
+> Task :feature:downloads:createFullJarDebug
+> Task :feature:settings:processDebugJavaRes
+> Task :feature:profile:processDebugJavaRes
+> Task :feature:settings:createFullJarDebug
+> Task :feature:profile:createFullJarDebug
+> Task :feature:subscriptions:processDebugJavaRes
+> Task :core:data:createFullJarDebug
+> Task :feature:subscriptions:compileDebugJavaWithJavac
+> Task :feature:home:bundleLibRuntimeToDirDebug
+> Task :feature:subscriptions:transformDebugClassesWithAsm
+> Task :feature:subscriptions:bundleLibCompileToJarDebug
+> Task :feature:search:bundleLibRuntimeToDirDebug
+> Task :feature:subscriptions:bundleLibRuntimeToJarDebug
+> Task :feature:subscriptions:createFullJarDebug
+> Task :feature:downloads:bundleLibRuntimeToDirDebug
+> Task :feature:settings:bundleLibRuntimeToDirDebug
+> Task :feature:library:bundleLibRuntimeToDirDebug
+> Task :feature:profile:bundleLibRuntimeToDirDebug
+> Task :feature:subscriptions:bundleLibRuntimeToDirDebug
+
+> Task :feature:watch:compileDebugKotlin
+w: file:///home/runner/work/Flowreel/Flowreel/feature/watch/src/main/java/com/flowreel/feature/watch/WatchScreen.kt:357:39 'val Icons.Filled.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Filled.ArrowBack.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/watch/src/main/java/com/flowreel/feature/watch/WatchViewModel.kt:77:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to property.
+- To opt in to applying to both value parameter and property, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Flowreel/Flowreel/feature/watch/src/main/java/com/flowreel/feature/watch/WatchViewModel.kt:182:10 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///home/runner/work/Flowreel/Flowreel/feature/watch/src/main/java/com/flowreel/feature/watch/WatchViewModel.kt:207:10 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+
+> Task :feature:watch:processDebugJavaRes
+> Task :feature:watch:compileDebugJavaWithJavac
+> Task :feature:watch:transformDebugClassesWithAsm
+> Task :feature:watch:bundleLibRuntimeToJarDebug
+> Task :feature:watch:bundleLibCompileToJarDebug
+> Task :feature:watch:createFullJarDebug
+> Task :feature:watch:bundleLibRuntimeToDirDebug
+> Task :app:mergeLibDexDebug
+> Task :app:kspDebugKotlin
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/Flowreel/Flowreel/app/src/main/java/com/flowreel/app/miniplayer/MiniPlayerViewModel.kt:40:10 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:hiltAggregateDepsDebug FROM-CACHE
+> Task :app:hiltJavaCompileDebug
+> Task :app:processDebugJavaRes
+> Task :app:transformDebugClassesWithAsm
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:assembleDebug
+> Task :app:createDebugApkListingFileRedirect
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798888066181.json
+
+BUILD SUCCESSFUL in 1m 14s
+423 actionable tasks: 227 executed, 196 from cache
+Configuration cache entry stored.
