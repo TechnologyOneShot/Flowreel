@@ -45,6 +45,7 @@ object NetworkModule {
         @Named("apiBaseUrl") baseUrl: String,
         @Named("demoMode") demoMode: Boolean,
         @Named("openContent") openContent: Boolean,
+        @Named("openContentLanguage") openContentLanguage: String,
         @Named("isDebugBuild") isDebugBuild: Boolean,
     ): OkHttpClient = NetworkFactory.client(
         authInterceptor = authInterceptor,
@@ -54,7 +55,7 @@ object NetworkModule {
         // Demo mode (no real backend configured): sample content answered in-process. See DEMO.md.
         demoInterceptor = if (demoMode) {
             val demo = DemoBackendInterceptor(json, baseUrl.toHttpUrl().encodedPath)
-            if (openContent) OpenContentInterceptor(json, baseUrl.toHttpUrl().encodedPath, demo) else demo
+            if (openContent) OpenContentInterceptor(json, baseUrl.toHttpUrl().encodedPath, demo, language = openContentLanguage) else demo
         } else null,
     )
 

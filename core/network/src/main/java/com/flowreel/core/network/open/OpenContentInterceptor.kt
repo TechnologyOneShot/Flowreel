@@ -39,6 +39,8 @@ class OpenContentInterceptor(
     basePath: String,
     private val fallback: Interceptor,
     client: OkHttpClient = OpenHttp.defaultClient(),
+    /** `hi`, `en` or `any`: the language the FEED is limited to (a search puts it first instead). */
+    private val language: String = OpenLanguage.ANY,
 ) : Interceptor {
 
     private val prefixSegments = basePath.trim('/').split('/').filter { it.isNotEmpty() }
@@ -47,6 +49,7 @@ class OpenContentInterceptor(
     private val archive = ArchiveSource(http)
     private val pool: ExecutorService = Executors.newFixedThreadPool(4) { r -> Thread(r, "flowreel-open-content").apply { isDaemon = true } }
     private val seen = HashMap<String, VideoDto>()
+    private val random = java.util.Random()
 
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = chain.request()
@@ -108,12 +111,13 @@ class OpenContentInterceptor(
 
     // ------------------------------------------------------------------ feed and search
 
-    private class Fetched(val items: List<VideoDto>, val failure: Exception?)
+    private class Fetched(val items: List<VideoDto>, val failure: Exception?, val raw: Int = items.size)
 
     private class Composed(val items: List<VideoDto>, val next: String?)
 
-    private fun attempt(block: () -> List<VideoDto>): Fetched = try {
-        Fetched(block(), null)
+    private fun attempt(block: () -> SourcePage): Fetched = try {
+        val page = block()
+        Fetched(page.items, null, page.raw)
     } catch (e: Exception) {
         Fetched(emptyList(), e)
     }
@@ -125,46 +129,71 @@ class OpenContentInterceptor(
         Fetched(emptyList(), e)
     }
 
-    /** A mixed list: about two thirds PeerTube, one third Internet Archive, fetched in parallel; one source failing does not fail the page. */
-    private fun compose(query: String?, category: String?, token: OpenToken, size: Int): Composed {
+    /**
+     * A mixed list: about two thirds PeerTube, one third Internet Archive, fetched in parallel; one source failing does not fail the page.
+     * For the FEED ([query] blank) the language setting filters, short clips and never-opened items are left out, and a [fresh] visit starts
+     * somewhere random so that refreshing shows a different list; for a SEARCH the language only puts matching results first.
+     * No creator gets more than two places on a page.
+     */
+    private fun compose(query: String?, category: String?, token: OpenToken, size: Int, fresh: Boolean): Composed {
+        val feed = query.isNullOrBlank()
         val ptCount = (size * 2 + 2) / 3
         val iaCount = (size - ptCount).coerceAtLeast(2)
         val ids = OpenCategories.peerTubeIds(category)
-        val ptJob: Future<Fetched>? = if (token.ptDone) null else pool.submit(Callable {
-            attempt { if (query.isNullOrBlank()) peerTube.trending(ids, token.ptStart, ptCount) else peerTube.search(query, ids, token.ptStart, ptCount) }
-        })
-        val iaJob: Future<Fetched>? = if (token.iaDone) null else pool.submit(Callable {
-            attempt { archive.search(query, category, token.iaPage, iaCount) }
-        })
-        val pt = ptJob?.let { await(it) }
-        val ia = iaJob?.let { await(it) }
+        val codes = OpenLanguage.peerTubeCodes(language)
+        val iaLanguage = if (feed) OpenLanguage.archiveClause(language) else null
+        fun fetchPt(start: Int): SourcePage =
+            if (feed) peerTube.trending(ids, start, ptCount, token.variant, codes) else peerTube.search(query.orEmpty(), ids, start, ptCount, codes).let { SourcePage(it, it.size) }
+        fun fetchIa(page: Int): SourcePage =
+            archive.search(query, category, page, iaCount, languageClause = iaLanguage, popularOnly = feed).let { SourcePage(it, it.size) }
+
+        val ptJob: Future<Fetched>? = if (token.ptDone) null else pool.submit(Callable { attempt { fetchPt(token.ptStart) } })
+        val iaJob: Future<Fetched>? = if (token.iaDone) null else pool.submit(Callable { attempt { fetchIa(token.iaPage) } })
+        var pt = ptJob?.let { await(it) }
+        var ia = iaJob?.let { await(it) }
+        var ptStart = token.ptStart
+        var iaPage = token.iaPage
+        // A new visit starts at a random place; if that is past the end of a small list (Hindi videos are few), begin again at the top.
+        if (fresh && pt != null && pt.failure == null && pt.raw == 0 && ptStart > 0) {
+            ptStart = 0
+            pt = attempt { fetchPt(0) }
+        }
+        if (fresh && ia != null && ia.failure == null && ia.raw == 0 && iaPage > 1) {
+            iaPage = 1
+            ia = attempt { fetchIa(1) }
+        }
         val tried = listOfNotNull(pt, ia)
         if (tried.isNotEmpty() && tried.all { it.failure != null }) {
             throw OpenContentException(503, "Couldn't reach PeerTube or the Internet Archive. Check your internet connection and try again.")
         }
-        val items = OpenMerge.interleave(pt?.items.orEmpty(), ia?.items.orEmpty()) { it.id }
+        val merged = OpenMerge.interleave(pt?.items.orEmpty(), ia?.items.orEmpty()) { it.id }
+        val items = OpenMerge.limitPerKey(merged, 2) { it.creatorId }
         remember(items)
         val ptOk = pt != null && pt.failure == null
         val iaOk = ia != null && ia.failure == null
-        val ptDone = token.ptDone || (ptOk && pt!!.items.size < ptCount)
-        val iaDone = token.iaDone || (iaOk && ia!!.items.size < iaCount)
+        val ptDone = token.ptDone || (ptOk && pt!!.raw < ptCount)
+        val iaDone = token.iaDone || (iaOk && ia!!.raw < iaCount)
         val next = OpenToken(
-            ptStart = if (ptOk) token.ptStart + ptCount else token.ptStart,
-            iaPage = if (iaOk) token.iaPage + 1 else token.iaPage,
+            ptStart = if (ptOk) ptStart + ptCount else ptStart,
+            iaPage = if (iaOk) iaPage + 1 else iaPage,
             ptDone = ptDone,
             iaDone = iaDone,
+            variant = token.variant,
         )
         return Composed(items, if (ptDone && iaDone) null else next.encode())
     }
 
     private fun home(request: Request, url: HttpUrl): Response {
-        val composed = compose(null, url.role("categor"), OpenToken.parse(url.role("token", "cursor")), pageSize(url))
+        val raw = url.role("token", "cursor")
+        val fresh = raw == null
+        val token = if (fresh) OpenToken.fresh(random.nextInt(OpenToken.VARIANTS), random.nextInt(5) * 12, 1 + random.nextInt(6)) else OpenToken.parse(raw)
+        val composed = compose(null, url.role("categor"), token, pageSize(url), fresh)
         return ok(request, PageDto.serializer(VideoDto.serializer()), PageDto(items = composed.items, nextPageToken = composed.next))
     }
 
     private fun search(request: Request, url: HttpUrl): Response {
         val text = url.queryParameterNames.firstOrNull { it == "q" || it == "search" || it.contains("query", ignoreCase = true) }?.let { url.queryParameter(it) }
-        val composed = compose(text, url.role("categor"), OpenToken.parse(url.role("token", "cursor")), pageSize(url))
+        val composed = compose(text, url.role("categor"), OpenToken.parse(url.role("token", "cursor")), pageSize(url), fresh = false)
         return ok(request, SearchResultsDto.serializer(), SearchResultsDto(videos = composed.items, nextPageToken = composed.next))
     }
 

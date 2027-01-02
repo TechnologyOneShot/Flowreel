@@ -12,8 +12,8 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
  */
 internal class ArchiveSource(private val http: OpenHttp) {
 
-    fun search(text: String?, category: String?, page: Int, rows: Int, creator: String? = null): List<VideoDto> {
-        val builder = "https://archive.org/advancedsearch.php".toHttpUrl().newBuilder().addQueryParameter("q", OpenQueries.archive(text, category, creator))
+    fun search(text: String?, category: String?, page: Int, rows: Int, creator: String? = null, languageClause: String? = null, popularOnly: Boolean = false): List<VideoDto> {
+        val builder = "https://archive.org/advancedsearch.php".toHttpUrl().newBuilder().addQueryParameter("q", OpenQueries.archive(text, category, creator, languageClause, popularOnly))
         for (field in FIELDS) builder.addQueryParameter("fl[]", field)
         builder.addQueryParameter("sort[]", "downloads desc").addQueryParameter("rows", rows.toString()).addQueryParameter("page", page.toString()).addQueryParameter("output", "json")
         val docs = (http.getJson(builder.build()) as? JsonObject)?.obj("response")?.arr("docs") ?: return emptyList()

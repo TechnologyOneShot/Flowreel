@@ -81,6 +81,12 @@ if (contentSourceProperty != "open" && contentSourceProperty != "demo") {
 }
 val openContent = demoMode && contentSourceProperty == "open"
 
+// The language the open-content FEED is limited to: `hi` (Hindi, the default), `en` (English) or `any`. A search puts this language first.
+val contentLanguage = (findProperty("flowreel.contentLanguage") as String?) ?: "hi"
+if (contentLanguage !in listOf("hi", "en", "any")) {
+    throw GradleException("-Pflowreel.contentLanguage must be exactly 'hi', 'en' or 'any', but was '$contentLanguage'.")
+}
+
 // Signing material is read from a git-ignored keystore.properties or from
 // environment variables — never from a committed file (Section 39/57). With
 // neither present the release build is simply left unsigned, which is exactly
@@ -126,6 +132,7 @@ android {
         buildConfigField("String", "OIDC_CLIENT_ID", "\"$oidcClientId\"")
         buildConfigField("boolean", "DEMO_MODE", demoMode.toString())
         buildConfigField("boolean", "OPEN_CONTENT", "$openContent")
+        buildConfigField("String", "OPEN_CONTENT_LANGUAGE", "\"$contentLanguage\"")
         buildConfigField("String", "OIDC_REDIRECT_URI", "\"com.flowreel.app:/oauth2redirect\"")
         // AppAuth's RedirectUriReceiverActivity needs the scheme as a
         // manifest placeholder, and it must match OIDC_REDIRECT_URI above.

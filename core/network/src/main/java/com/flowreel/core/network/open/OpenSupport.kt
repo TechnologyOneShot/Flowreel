@@ -165,24 +165,77 @@ internal object ArchiveFiles {
     }
 }
 
-/** Where the next page of a mixed PeerTube + Internet Archive list starts. Carried as the opaque page token the app already passes back. */
-internal data class OpenToken(val ptStart: Int, val iaPage: Int, val ptDone: Boolean, val iaDone: Boolean) {
-    fun encode(): String = "$ptStart,$iaPage,${if (ptDone) 1 else 0},${if (iaDone) 1 else 0}"
+/**
+ * Where the next page of a mixed PeerTube + Internet Archive list starts. Carried as the opaque page token the app already passes back.
+ * [variant] picks how PeerTube is sorted (see [OpenSorts]); it is chosen at random for a new visit to the feed and then kept for its pages.
+ */
+internal data class OpenToken(val ptStart: Int, val iaPage: Int, val ptDone: Boolean, val iaDone: Boolean, val variant: Int = 0) {
+    fun encode(): String = "$ptStart,$iaPage,${if (ptDone) 1 else 0},${if (iaDone) 1 else 0},$variant"
 
     companion object {
+        const val VARIANTS = 5
         val FIRST = OpenToken(ptStart = 0, iaPage = 1, ptDone = false, iaDone = false)
+
+        /** The first page of a NEW visit: a chosen way of sorting and starting place, so that refreshing shows something different. */
+        fun fresh(variant: Int, ptStart: Int, iaPage: Int): OpenToken =
+            OpenToken(ptStart.coerceAtLeast(0), iaPage.coerceAtLeast(1), ptDone = false, iaDone = false, variant = Math.floorMod(variant, VARIANTS))
 
         fun parse(text: String?): OpenToken {
             val p = text?.split(',') ?: return FIRST
-            if (p.size != 4) return FIRST
+            if (p.size != 4 && p.size != 5) return FIRST
             val start = p[0].toIntOrNull() ?: return FIRST
             val page = p[1].toIntOrNull() ?: return FIRST
-            return OpenToken(start.coerceAtLeast(0), page.coerceAtLeast(1), p[2] == "1", p[3] == "1")
+            val variant = if (p.size == 5) (p[4].toIntOrNull() ?: return FIRST) else 0
+            return OpenToken(start.coerceAtLeast(0), page.coerceAtLeast(1), p[2] == "1", p[3] == "1", Math.floorMod(variant, VARIANTS))
         }
     }
 }
 
+internal object OpenLanguage {
+    const val HINDI = "hi"
+    const val ENGLISH = "en"
+    const val ANY = "any"
+
+    fun normalize(setting: String?): String = when (setting?.trim()?.lowercase(Locale.ROOT)) {
+        "hi", "hindi" -> HINDI
+        "en", "english" -> ENGLISH
+        else -> ANY
+    }
+
+    /** Language codes for PeerTube's `languageOneOf`; empty means no filter. */
+    fun peerTubeCodes(setting: String?): List<String> = when (normalize(setting)) {
+        HINDI -> listOf("hi")
+        ENGLISH -> listOf("en")
+        else -> emptyList()
+    }
+
+    /** A Lucene clause on the Internet Archive's `language` field (it holds the name or a code, depending on the uploader). */
+    fun archiveClause(setting: String?): String? = when (normalize(setting)) {
+        HINDI -> "language:(Hindi OR hin OR hi)"
+        ENGLISH -> "language:(English OR eng OR en)"
+        else -> null
+    }
+}
+
+internal object OpenSorts {
+    private val PEERTUBE = listOf("-trending", "-hot", "-publishedAt", "-views", "-likes")
+
+    /** The sort for a feed visit, so that it is not the same list every time. */
+    fun peerTube(variant: Int): String = PEERTUBE[Math.floorMod(variant, PEERTUBE.size)]
+}
+
 internal object OpenMerge {
+    /** At most [max] items per key (for example per creator), in order: one channel cannot fill the whole feed. */
+    fun <T> limitPerKey(items: List<T>, max: Int, key: (T) -> String): List<T> {
+        val counts = HashMap<String, Int>()
+        return items.filter { item ->
+            val k = key(item)
+            val n = (counts[k] ?: 0) + 1
+            counts[k] = n
+            n <= max
+        }
+    }
+
     /** a1, b1, a2, b2, ... — then whatever is left of the longer list. Duplicates (by [key]) keep their first place. */
     fun <T> interleave(a: List<T>, b: List<T>, key: (T) -> String): List<T> {
         val out = ArrayList<T>(a.size + b.size)
